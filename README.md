@@ -71,6 +71,35 @@ bash scripts/run.sh --set login-only --keep-open
 | BROWSER_ACTIONS_WSL_DISTRO | Windows 一键入口使用的 WSL 发行版，默认 Ubuntu-24.04 |
 | KEEP_BROWSER_OPEN=1 | 完成后停留供查看，效果同 `--keep-open` |
 
+## 74 高频 10 场景
+
+Windows 双击 [run-74.cmd](./run-74.cmd)，或在 WSL 执行：
+
+```bash
+bash scripts/run.sh --set high-frequency-74
+```
+
+该集合默认访问 `http://192.168.2.74`，使用固定账户列表；每个账户只登录一次，随后 10 个场景分别复用内存登录态、独立页面和录像。默认集合仍为原来的 102 检测报告流程。
+
+| 场景 | 验证目标 |
+| --- | --- |
+| S01 | 登录、权限菜单及初始作业列表 |
+| S02 | UID 唯一查询与船名核对 |
+| S03 | 无结果空状态与重置恢复 |
+| S04 | 分页不重复及检测中状态筛选 |
+| S05 | 客户英文名查询 |
+| S06 | 船舶 IMO、船名与尺寸 |
+| S07 | 检测报告节点及浏览器刷新回读 |
+| S08 | 照片库计数、图片解码及取消关闭 |
+| S09 | PDF 真实模板预览、正文图片及网格/单列切换 |
+| S10 | 员工 App 独立列表到详情查阅接口 |
+
+当前样本为 `QX01 / BASIC PEACE`、IMO `1083437`、客户 `luna-test1`。场景数据集中在[集合登记表](./action-sets/index.cjs)；更换样本时更新这里。每次运行每个场景执行一次，不自动重试。
+
+74 模式拦截业务写请求和重建型 GET。App 场景的验收范围为真实查阅接口，**不包含原生 App UI**；PDF 场景不包含下载/重新生成。完整动作候选见[动作目录](./docs/action-catalog-74.md)，本次实测见[验收记录](./docs/acceptance-74.md)。
+
+账户结果目录中会生成 `suite.json` 和可直接打开的 `index.html`，以及 `s01/` 到 `s10/` 的独立录像、截图、断言和 API 路径记录。失败、未执行或缺失任何场景，整套结果都不会标为通过。
+
 ## 目录
 
 - [元步骤](./steps/)：`login.cjs`、`search-job.cjs`、`open-inspection-report.cjs`。

@@ -1,3 +1,4 @@
+const { runSuite } = require('./lib/suite-runner.cjs');
 const { parseArgs } = require('node:util');
 const fs = require('node:fs/promises');
 const path = require('node:path');
@@ -32,12 +33,15 @@ async function main(args = process.argv.slice(2)) {
   await fs.mkdir(directory, { recursive: true });
   const summary = await runAccounts(accounts, async (account, index) => {
     console.log('账户 ' + (index + 1) + '/' + accounts.length + '：' + account.username + '（执行一次）');
-    return runFlow(actionSets[values.set].run, {
+    const entry = actionSets[values.set];
+    const execute = entry.suite ? runSuite : runFlow;
+    return execute(entry.suite || entry.run, {
       params: {
+        ...entry.fixtures,
         username: account.username,
         password: account.password,
         uid: values.uid || process.env.JOB_UID || 'QX01',
-        baseURL: process.env.BASE_URL || 'http://192.168.2.102',
+        baseURL: process.env.BASE_URL || entry.defaultBaseURL || 'http://192.168.2.102',
       },
       outputDir: path.join(directory, 'account-' + String(index + 1).padStart(2, '0')),
       keepOpen: !values.close && (values['keep-open'] || process.env.KEEP_BROWSER_OPEN === '1'),

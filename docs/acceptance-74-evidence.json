@@ -1,0 +1,214 @@
+{
+  "date": "2026-12-04",
+  "environment": "http://192.168.2.74",
+  "account": "Luna-am-qx",
+  "uid": "QX01",
+  "expected": 10,
+  "executed": 10,
+  "passed": 10,
+  "failed": 0,
+  "skipped": 0,
+  "loginRequests": 1,
+  "mutationRequests": 0,
+  "runDirectory": "test-results/2026-12-04T15-34-43-962Z/account-01",
+  "cases": [
+    {
+      "id": "S01",
+      "status": "PASS",
+      "assertions": {
+        "account": "Luna-am-qx",
+        "total": 254,
+        "rows": 10,
+        "uids": [
+          "VWH3",
+          "X7XD",
+          "S4M6",
+          "769T",
+          "7PTM",
+          "CX11",
+          "T8CK",
+          "XWDN",
+          "DA0L",
+          "XBBG"
+        ]
+      },
+      "durationMs": 1537,
+      "videoBytes": 586632,
+      "webmHeader": "1a45dfa3",
+      "pngHeader": "89504e470d0a1a0a",
+      "blocked": 0
+    },
+    {
+      "id": "S02",
+      "status": "PASS",
+      "assertions": {
+        "id": 9001,
+        "uid": "QX01",
+        "vesselName": "BASIC PEACE",
+        "searchTotal": 1
+      },
+      "durationMs": 1459,
+      "videoBytes": 556348,
+      "webmHeader": "1a45dfa3",
+      "pngHeader": "89504e470d0a1a0a",
+      "blocked": 0
+    },
+    {
+      "id": "S03",
+      "status": "PASS",
+      "assertions": {
+        "negativeUID": "ZZZZ",
+        "emptyRows": 0,
+        "restoredTotal": 254
+      },
+      "durationMs": 1639,
+      "videoBytes": 553086,
+      "webmHeader": "1a45dfa3",
+      "pngHeader": "89504e470d0a1a0a",
+      "blocked": 0
+    },
+    {
+      "id": "S04",
+      "status": "PASS",
+      "assertions": {
+        "total": 254,
+        "firstPage": [
+          "VWH3",
+          "X7XD",
+          "S4M6",
+          "769T",
+          "7PTM",
+          "CX11",
+          "T8CK",
+          "XWDN",
+          "DA0L",
+          "XBBG"
+        ],
+        "secondPage": [
+          "SG93",
+          "0B0Z",
+          "YUG2",
+          "SLBV",
+          "8WWB",
+          "AA65",
+          "19DP",
+          "E1YA",
+          "EGSG",
+          "918J"
+        ],
+        "inspectionTotal": 3,
+        "statuses": [
+          5
+        ]
+      },
+      "durationMs": 1815,
+      "videoBytes": 894730,
+      "webmHeader": "1a45dfa3",
+      "pngHeader": "89504e470d0a1a0a",
+      "blocked": 0
+    },
+    {
+      "id": "S05",
+      "status": "PASS",
+      "assertions": {
+        "keyword": "luna-test1",
+        "total": 1,
+        "names": [
+          "luna-test1"
+        ]
+      },
+      "durationMs": 1256,
+      "videoBytes": 378247,
+      "webmHeader": "1a45dfa3",
+      "pngHeader": "89504e470d0a1a0a",
+      "blocked": 0
+    },
+    {
+      "id": "S06",
+      "status": "PASS",
+      "assertions": {
+        "imo": "1083437",
+        "name": "BASIC PEACE",
+        "length": 229,
+        "beam": 32,
+        "total": 1
+      },
+      "durationMs": 1346,
+      "videoBytes": 526062,
+      "webmHeader": "1a45dfa3",
+      "pngHeader": "89504e470d0a1a0a",
+      "blocked": 0
+    },
+    {
+      "id": "S07",
+      "status": "PASS",
+      "assertions": {
+        "uid": "QX01",
+        "reports": 1,
+        "refreshed": true
+      },
+      "durationMs": 6130,
+      "videoBytes": 1237484,
+      "webmHeader": "1a45dfa3",
+      "pngHeader": "89504e470d0a1a0a",
+      "blocked": 0
+    },
+    {
+      "id": "S08",
+      "status": "PASS",
+      "assertions": {
+        "uid": "QX01",
+        "photos": 2,
+        "loadedImages": 2,
+        "closedWith": "取消"
+      },
+      "durationMs": 4594,
+      "videoBytes": 1311504,
+      "webmHeader": "1a45dfa3",
+      "pngHeader": "89504e470d0a1a0a",
+      "blocked": 0
+    },
+    {
+      "id": "S09",
+      "status": "PASS",
+      "assertions": {
+        "uid": "QX01",
+        "vesselName": "BASIC PEACE",
+        "mode": "real-template-preview-iframe",
+        "loadedImages": 251,
+        "views": [
+          "grid",
+          "list"
+        ],
+        "previewPath": "/template/report/v1/preview/"
+      },
+      "durationMs": 7291,
+      "videoBytes": 1387797,
+      "webmHeader": "1a45dfa3",
+      "pngHeader": "89504e470d0a1a0a",
+      "blocked": 0
+    },
+    {
+      "id": "S10",
+      "status": "PASS",
+      "assertions": {
+        "uid": "QX01",
+        "vesselName": "BASIC PEACE",
+        "scope": "employee-app-read-api",
+        "nativeUI": false,
+        "listTotal": 225,
+        "pagesRead": 4,
+        "status": 5,
+        "progressNodes": 9,
+        "inspectedParts": 4
+      },
+      "durationMs": 4766,
+      "videoBytes": 1034829,
+      "webmHeader": "1a45dfa3",
+      "pngHeader": "89504e470d0a1a0a",
+      "blocked": 0
+    }
+  ],
+  "videoDecodeCount": 10,
+  "overviewCards": 10
+}

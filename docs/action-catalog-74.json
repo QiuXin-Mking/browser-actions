@@ -1,0 +1,427 @@
+{
+  "date": "2026-12-04",
+  "environment": "http://192.168.2.74",
+  "account": "Luna-am-qx",
+  "actions": [
+    {
+      "id": "A01",
+      "group": "登录与导航",
+      "action": "账号登录及成功跳转",
+      "state": "已实测",
+      "scenes": "S01"
+    },
+    {
+      "id": "A02",
+      "group": "登录与导航",
+      "action": "核对账号与权限菜单",
+      "state": "已实测",
+      "scenes": "S01"
+    },
+    {
+      "id": "A03",
+      "group": "登录与导航",
+      "action": "登录后作业列表加载",
+      "state": "已实测",
+      "scenes": "S01"
+    },
+    {
+      "id": "A04",
+      "group": "作业查询",
+      "action": "UID 唯一查询",
+      "state": "已实测",
+      "scenes": "S02 / S03"
+    },
+    {
+      "id": "A05",
+      "group": "作业查询",
+      "action": "不存在 UID 的空状态",
+      "state": "已实测",
+      "scenes": "S02 / S03"
+    },
+    {
+      "id": "A06",
+      "group": "作业查询",
+      "action": "重置筛选恢复列表",
+      "state": "已实测",
+      "scenes": "S02 / S03"
+    },
+    {
+      "id": "A07",
+      "group": "作业查询",
+      "action": "MobiNo 输入入口",
+      "state": "控件已见，未执行",
+      "scenes": "—"
+    },
+    {
+      "id": "A08",
+      "group": "作业查询",
+      "action": "船名筛选",
+      "state": "控件已见，未执行",
+      "scenes": "—"
+    },
+    {
+      "id": "A09",
+      "group": "作业查询",
+      "action": "IMO 筛选",
+      "state": "控件已见，未执行",
+      "scenes": "—"
+    },
+    {
+      "id": "A10",
+      "group": "作业查询",
+      "action": "ETB 日期区间",
+      "state": "控件已见，未执行",
+      "scenes": "—"
+    },
+    {
+      "id": "A11",
+      "group": "作业查询",
+      "action": "Follow AM 选择",
+      "state": "控件已见，未执行",
+      "scenes": "—"
+    },
+    {
+      "id": "A12",
+      "group": "作业查询",
+      "action": "Follow Dispatcher 选择",
+      "state": "控件已见，未执行",
+      "scenes": "—"
+    },
+    {
+      "id": "A13",
+      "group": "作业查询",
+      "action": "Customer 选择",
+      "state": "控件已见，未执行",
+      "scenes": "—"
+    },
+    {
+      "id": "A14",
+      "group": "作业浏览",
+      "action": "下一页并核对 UID 不重复",
+      "state": "已实测",
+      "scenes": "S04"
+    },
+    {
+      "id": "A15",
+      "group": "作业浏览",
+      "action": "检测中筛选并核对状态",
+      "state": "已实测",
+      "scenes": "S04"
+    },
+    {
+      "id": "A16",
+      "group": "作业浏览",
+      "action": "每页条数切换",
+      "state": "控件已见，未执行",
+      "scenes": "—"
+    },
+    {
+      "id": "A17",
+      "group": "作业浏览",
+      "action": "ETB≤2天筛选",
+      "state": "控件已见，未执行",
+      "scenes": "—"
+    },
+    {
+      "id": "A18",
+      "group": "作业浏览",
+      "action": "清洗中筛选",
+      "state": "控件已见，未执行",
+      "scenes": "—"
+    },
+    {
+      "id": "A19",
+      "group": "作业浏览",
+      "action": "报告生成中筛选",
+      "state": "控件已见，未执行",
+      "scenes": "—"
+    },
+    {
+      "id": "A20",
+      "group": "作业浏览",
+      "action": "已结束筛选",
+      "state": "控件已见，未执行",
+      "scenes": "—"
+    },
+    {
+      "id": "A21",
+      "group": "作业浏览",
+      "action": "表头排序",
+      "state": "控件已见，未执行",
+      "scenes": "—"
+    },
+    {
+      "id": "A22",
+      "group": "检测报告",
+      "action": "打开 UID 详情",
+      "state": "已实测",
+      "scenes": "S07"
+    },
+    {
+      "id": "A23",
+      "group": "检测报告",
+      "action": "切换检测报告节点",
+      "state": "已实测",
+      "scenes": "S07"
+    },
+    {
+      "id": "A24",
+      "group": "检测报告",
+      "action": "查阅 Fouling overview",
+      "state": "已实测",
+      "scenes": "S07"
+    },
+    {
+      "id": "A25",
+      "group": "检测报告",
+      "action": "查阅 Paint overview",
+      "state": "已实测",
+      "scenes": "S07"
+    },
+    {
+      "id": "A26",
+      "group": "检测报告",
+      "action": "浏览器刷新后重新读取报告",
+      "state": "已实测",
+      "scenes": "S07"
+    },
+    {
+      "id": "A27",
+      "group": "照片库",
+      "action": "打开当前照片库",
+      "state": "已实测",
+      "scenes": "S08"
+    },
+    {
+      "id": "A28",
+      "group": "照片库",
+      "action": "核对照片计数与图片解码",
+      "state": "已实测",
+      "scenes": "S08"
+    },
+    {
+      "id": "A29",
+      "group": "照片库",
+      "action": "取消关闭，不确认选图",
+      "state": "已实测",
+      "scenes": "S08"
+    },
+    {
+      "id": "A30",
+      "group": "照片库",
+      "action": "历史照片库入口",
+      "state": "控件已见，未执行",
+      "scenes": "—"
+    },
+    {
+      "id": "A31",
+      "group": "照片库",
+      "action": "视频库入口",
+      "state": "控件已见，未执行",
+      "scenes": "—"
+    },
+    {
+      "id": "A32",
+      "group": "照片库",
+      "action": "单张下载入口",
+      "state": "控件已见，未执行",
+      "scenes": "—"
+    },
+    {
+      "id": "A33",
+      "group": "PDF",
+      "action": "打开真实模板预览",
+      "state": "已实测",
+      "scenes": "S09"
+    },
+    {
+      "id": "A34",
+      "group": "PDF",
+      "action": "核对船名与报告章节",
+      "state": "已实测",
+      "scenes": "S09"
+    },
+    {
+      "id": "A35",
+      "group": "PDF",
+      "action": "核对全部预览图片实际加载",
+      "state": "已实测",
+      "scenes": "S09"
+    },
+    {
+      "id": "A36",
+      "group": "PDF",
+      "action": "网格视图切换",
+      "state": "已实测",
+      "scenes": "S09"
+    },
+    {
+      "id": "A37",
+      "group": "PDF",
+      "action": "单列视图切换",
+      "state": "已实测",
+      "scenes": "S09"
+    },
+    {
+      "id": "A38",
+      "group": "PDF",
+      "action": "缩放与重置 100%",
+      "state": "控件已见，未执行",
+      "scenes": "—"
+    },
+    {
+      "id": "A39",
+      "group": "PDF",
+      "action": "下载预览 PDF",
+      "state": "控件已见，未执行",
+      "scenes": "—"
+    },
+    {
+      "id": "A40",
+      "group": "PDF",
+      "action": "下载完整报告",
+      "state": "控件已见，未执行",
+      "scenes": "—"
+    },
+    {
+      "id": "A41",
+      "group": "客户配置",
+      "action": "按英文名查询客户并核对结果",
+      "state": "已实测",
+      "scenes": "S05"
+    },
+    {
+      "id": "A42",
+      "group": "客户配置",
+      "action": "按中文名筛选",
+      "state": "控件已见，未执行",
+      "scenes": "—"
+    },
+    {
+      "id": "A43",
+      "group": "客户配置",
+      "action": "按客户状态筛选",
+      "state": "控件已见，未执行",
+      "scenes": "—"
+    },
+    {
+      "id": "A44",
+      "group": "客户配置",
+      "action": "客户查询重置",
+      "state": "控件已见，未执行",
+      "scenes": "—"
+    },
+    {
+      "id": "A45",
+      "group": "船舶库",
+      "action": "按 IMO 唯一查船",
+      "state": "已实测",
+      "scenes": "S06"
+    },
+    {
+      "id": "A46",
+      "group": "船舶库",
+      "action": "核对船名、船长与船宽",
+      "state": "已实测",
+      "scenes": "S06"
+    },
+    {
+      "id": "A47",
+      "group": "船舶库",
+      "action": "按船名筛选",
+      "state": "控件已见，未执行",
+      "scenes": "—"
+    },
+    {
+      "id": "A48",
+      "group": "船舶库",
+      "action": "Annual Care 筛选",
+      "state": "控件已见，未执行",
+      "scenes": "—"
+    },
+    {
+      "id": "A49",
+      "group": "船舶库",
+      "action": "Coating Care 筛选",
+      "state": "控件已见，未执行",
+      "scenes": "—"
+    },
+    {
+      "id": "A50",
+      "group": "船舶库",
+      "action": "Joint Study 筛选",
+      "state": "控件已见，未执行",
+      "scenes": "—"
+    },
+    {
+      "id": "A51",
+      "group": "员工 App",
+      "action": "独立 App 作业列表分页读取",
+      "state": "真实接口已实测",
+      "scenes": "S10"
+    },
+    {
+      "id": "A52",
+      "group": "员工 App",
+      "action": "从列表到目标作业详情读取并比对",
+      "state": "真实接口已实测",
+      "scenes": "S10"
+    },
+    {
+      "id": "A53",
+      "group": "业务写操作",
+      "action": "新增作业",
+      "state": "有写入语义，未执行",
+      "scenes": "—"
+    },
+    {
+      "id": "A54",
+      "group": "业务写操作",
+      "action": "报告编辑保存",
+      "state": "有写入语义，未执行",
+      "scenes": "—"
+    },
+    {
+      "id": "A55",
+      "group": "业务写操作",
+      "action": "照片上传或确认选图",
+      "state": "有写入语义，未执行",
+      "scenes": "—"
+    },
+    {
+      "id": "A56",
+      "group": "业务写操作",
+      "action": "暂停作业",
+      "state": "有写入语义，未执行",
+      "scenes": "—"
+    },
+    {
+      "id": "A57",
+      "group": "业务写操作",
+      "action": "取消作业",
+      "state": "有写入语义，未执行",
+      "scenes": "—"
+    },
+    {
+      "id": "A58",
+      "group": "业务写操作",
+      "action": "结束作业",
+      "state": "有写入语义，未执行",
+      "scenes": "—"
+    },
+    {
+      "id": "A59",
+      "group": "业务写操作",
+      "action": "检测邮件提醒",
+      "state": "有写入语义，未执行",
+      "scenes": "—"
+    },
+    {
+      "id": "A60",
+      "group": "业务写操作",
+      "action": "报告重新构建 re_build",
+      "state": "有写入语义，未执行",
+      "scenes": "—"
+    }
+  ]
+}
