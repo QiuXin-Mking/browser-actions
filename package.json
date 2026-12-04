@@ -1,0 +1,17 @@
+{
+  "name": "browser-actions",
+  "version": "0.1.0",
+  "private": true,
+  "description": "用可复用元步骤组合浏览器动作集合，并记录执行结果",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node run.cjs",
+    "check": "node scripts/check.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
+  }
+}
