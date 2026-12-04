@@ -34,13 +34,15 @@ const report = await openInspectionReport(page, { job });
 
 ## 一键执行
 
-首次使用需要 Node.js 20+、npm；Windows 还需要 Git for Windows。
+仓库、Node.js 20+、npm、Git 与 Playwright Chromium 均在 WSL/Linux 内运行。Windows 下需要安装 WSL，并启用 WSLg 以显示浏览器窗口。
 
-**Windows：双击 [run.cmd](./run.cmd)。** 它通过 Git Bash 启动，首次自动安装锁定版本的依赖和所需录像组件，优先使用本机 Edge；没有可用浏览器时安装 Playwright Chromium。运行时输入账号和密码，密码不回显。
+**Windows：双击 [run.cmd](./run.cmd)。** 它仅通过 `wsl.exe` 启动仓库内的 Linux 脚本，默认使用 `Ubuntu-24.04` 发行版。首次自动安装锁定版本的 npm 依赖、Linux Chromium 与录像组件。缺少 Linux 系统库时会调用 Playwright 的 `install-deps chromium`，可能需要输入 Linux sudo 密码。随后输入业务账号和密码，密码不回显。
+
+执行过程不依赖 Windows Node、Windows 浏览器或 Git Bash；依赖和浏览器缓存保存在 WSL 内，Git 操作也在 WSL 内进行。
 
 默认地址 `http://192.168.2.102`，默认账号 `Luna-am-qx`，默认 UID `QX01`。默认集合为 `inspection-report`：登录 → 进入作业设置 → 搜索 UID → 打开检测报告节点，并验证页面内容。
 
-Git Bash 或 Linux 中也可运行：
+在 WSL/Linux 终端中也可运行：
 
 ```bash
 bash scripts/run.sh
@@ -57,7 +59,8 @@ bash scripts/run.sh --set inspection-report --uid QX01 --close
 | LOGIN_USER | 登录账号，未设置时提示输入 |
 | LOGIN_PASSWORD | 密码，未设置时隐藏输入，不需要写配置文件 |
 | JOB_UID | 默认作业 UID，可由 `--uid` 覆盖 |
-| BROWSER_PATH | 指定浏览器可执行文件 |
+| BROWSER_PATH | 指定 Linux 浏览器可执行文件，默认使用 Playwright 配套 Chromium |
+| BROWSER_ACTIONS_WSL_DISTRO | Windows 一键入口使用的 WSL 发行版，默认 Ubuntu-24.04 |
 | KEEP_BROWSER_OPEN=0 | 执行完成后关闭浏览器，效果同 `--close` |
 
 ## 目录
