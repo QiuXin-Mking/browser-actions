@@ -36,11 +36,17 @@ const report = await openInspectionReport(page, { job });
 
 仓库、Node.js 20+、npm、Git 与 Playwright Chromium 均在 WSL/Linux 内运行。Windows 下需要安装 WSL，并启用 WSLg 以显示浏览器窗口。
 
-**Windows：双击 [run.cmd](./run.cmd)。** 它仅通过 `wsl.exe` 启动仓库内的 Linux 脚本，默认使用 `Ubuntu-24.04` 发行版。首次自动安装锁定版本的 npm 依赖、Linux Chromium 与录像组件。缺少 Linux 系统库时会调用 Playwright 的 `install-deps chromium`，可能需要输入 Linux sudo 密码。随后输入业务账号和密码，密码不回显。
+**Windows：双击 [run.cmd](./run.cmd)。** 它仅通过 `wsl.exe` 启动仓库内的 Linux 脚本，默认使用 `Ubuntu-24.04` 发行版。首次自动安装锁定版本的 npm 依赖、Linux Chromium 与录像组件。缺少 Linux 系统库时会调用 Playwright 的 `install-deps chromium`，可能需要输入 Linux sudo 密码。业务账号密码直接读取本地固定配置，执行时不再询问。
 
 执行过程不依赖 Windows Node、Windows 浏览器或 Git Bash；依赖和浏览器缓存保存在 WSL 内，Git 操作也在 WSL 内进行。
 
-默认地址 `http://192.168.2.102`，默认账号 `Luna-am-qx`，默认 UID `QX01`。默认集合为 `inspection-report`：登录 → 进入作业设置 → 搜索 UID → 打开检测报告节点，并验证页面内容。
+默认地址 `http://192.168.2.102`，本机已配置账号 `Luna-am-qx`，默认 UID `QX01`。默认集合为 `inspection-report`：登录 → 进入作业设置 → 搜索 UID → 打开检测报告节点，并验证页面内容。
+
+### 固定账户与执行次数
+
+账户列表保存在仓库根目录的 `accounts.local.json`，每项包含 `username` 与 `password`，格式参考[账户模板](./accounts.example.json)。本机已填入当前测试账号和密码，不需要再输入。新增账户时向数组追加一项即可。
+
+每次启动按列表顺序串行执行，每个账户只执行一次；重复账户会在启动前被拒绝。一个账户失败后记录失败，再执行下一个账户，不自动重试。默认每个账户完成后保存录像并关闭浏览器，最终输出总账户数、成功数与失败数。
 
 在 WSL/Linux 终端中也可运行：
 
@@ -48,20 +54,22 @@ const report = await openInspectionReport(page, { job });
 bash scripts/run.sh
 bash scripts/run.sh --list
 bash scripts/run.sh --set login-only
-bash scripts/run.sh --set inspection-report --uid QX01 --close
+bash scripts/run.sh --set inspection-report --uid QX01
+bash scripts/run.sh --accounts accounts.local.json
+bash scripts/run.sh --set login-only --keep-open
 ```
 
-默认完成后先保存录像，再打开已登录的最终页面供继续查看；关闭该窗口后脚本退出。`--close` 完成后直接关闭浏览器并退出。失败时保存证据并以非零状态退出。
+`--keep-open` 可在每个账户完成后停留于最终页面供人工查看，关闭窗口后继续下一个账户。`--close` 保留为强制关闭选项。任一账户失败时，批次执行完成后返回非零状态。
 
 | 环境变量 | 用途 |
 | --- | --- |
 | BASE_URL | 目标环境地址，默认 102 |
-| LOGIN_USER | 登录账号，未设置时提示输入 |
-| LOGIN_PASSWORD | 密码，未设置时隐藏输入，不需要写配置文件 |
+| LOGIN_USER | 可选：与 LOGIN_PASSWORD 一起覆盖账户配置，仅执行该账户 |
+| LOGIN_PASSWORD | 可选：环境变量覆盖的密码；默认读取本地账户配置 |
 | JOB_UID | 默认作业 UID，可由 `--uid` 覆盖 |
 | BROWSER_PATH | 指定 Linux 浏览器可执行文件，默认使用 Playwright 配套 Chromium |
 | BROWSER_ACTIONS_WSL_DISTRO | Windows 一键入口使用的 WSL 发行版，默认 Ubuntu-24.04 |
-| KEEP_BROWSER_OPEN=0 | 执行完成后关闭浏览器，效果同 `--close` |
+| KEEP_BROWSER_OPEN=1 | 完成后停留供查看，效果同 `--keep-open` |
 
 ## 目录
 
@@ -69,16 +77,18 @@ bash scripts/run.sh --set inspection-report --uid QX01 --close
 - [动作集合](./action-sets/)：`login-only` 与 `inspection-report`。
 - [统一运行器](./lib/runner.cjs)：管理页面、录像、截图和结果。
 - [命令行入口](./run.cjs)：选择动作集合并接收参数。
-- [一键脚本](./scripts/run.sh)：准备依赖、提示输入、执行集合。
+- [一键脚本](./scripts/run.sh)：准备依赖并执行集合。
 
 ## 结果与维护
 
-每次运行建立独立的 `test-results/<时间戳>/`：
+每次运行建立独立的 `test-results/<时间戳>/`，每个账户的证据分别保存在 `account-01/`、`account-02/` 等子目录：
 
 - `run.webm`：浏览器执行录像。
 - `result.png`：完成或失败时的页面截图。
 - `result.json`：PASS / FAIL、作业 UID、最终地址及证据路径。
 
-登录态仅在内存中复用；本仓库不保存账号密码文件，也不采集带请求令牌的网络 Trace。录像、截图、登录态、依赖和运行结果通过 [.gitignore](./.gitignore) 排除在版本控制之外。
+批次根目录的 `summary.json` 记录每个账户的执行结果与成功/失败计数。
 
-修改后先执行 `npm run check` 和 `bash -n scripts/run.sh` 检查语法，再通过实际动作集合验证行为。当前示例对应 Neptune 页面及接口；页面或权限发生变化时，步骤会明确失败，需要按实际契约更新。
+账户密码固定保存在本机的 `accounts.local.json`，此文件通过 [.gitignore](./.gitignore) 排除在版本控制之外。仓库仅提交空密码模板。登录态仅在内存中复用，不采集带请求令牌的网络 Trace；录像、截图、登录态、依赖和运行结果也不提交。
+
+修改后先执行 `npm run check`、`npm test` 和 `bash -n scripts/run.sh`，再通过实际动作集合验证行为。当前示例对应 Neptune 页面及接口；页面或权限发生变化时，步骤会明确失败，需要按实际契约更新。

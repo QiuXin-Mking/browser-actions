@@ -5,3 +5,4 @@ playwright/.auth/
 .env.*
 !.env.example
 *.log
+accounts.local.json

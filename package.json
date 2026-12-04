@@ -9,7 +9,8 @@
   },
   "scripts": {
     "start": "node run.cjs",
-    "check": "node scripts/check.cjs"
+    "check": "node scripts/check.cjs",
+    "test": "node --test test/*.test.cjs"
   },
   "devDependencies": {
     "playwright": "1.65.2"

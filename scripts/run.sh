@@ -32,13 +32,4 @@ if [[ "$browser_dependencies" == *'not found'* ]]; then
   node node_modules/playwright/cli.js install-deps chromium
 fi
 node node_modules/playwright/cli.js install ffmpeg
-if [[ -z "${LOGIN_USER:-}" ]]; then
-  read -r -p 'Account [Luna-am-qx]: ' LOGIN_USER
-  LOGIN_USER=${LOGIN_USER:-Luna-am-qx}
-fi
-if [[ -z "${LOGIN_PASSWORD:-}" ]]; then
-  read -r -s -p 'Password: ' LOGIN_PASSWORD
-  printf '\n'
-fi
-export LOGIN_USER LOGIN_PASSWORD
 node run.cjs "$@"
