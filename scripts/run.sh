@@ -18,6 +18,16 @@ for argument in "$@"; do
     exit 0
   fi
 done
+if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+  echo 'Installing Linux ffmpeg for a single run video.'
+  if [[ "$(id -u)" -eq 0 ]]; then
+    apt-get update
+    apt-get install -y --no-install-recommends ffmpeg
+  else
+    sudo apt-get update
+    sudo apt-get install -y --no-install-recommends ffmpeg
+  fi
+fi
 if node scripts/check-browser.cjs; then
   :
 else
