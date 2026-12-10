@@ -16,8 +16,9 @@ async function openInspectionReport(page, { job }) {
   const node = page.getByRole('button', { name: '检测报告', exact: true });
   await node.click();
   await page.getByText(job.uid, { exact: true }).waitFor({ state: 'visible' });
-  await page.getByText('Fouling overview', { exact: true }).waitFor({ state: 'visible' });
-  await page.getByText('Paint overview', { exact: true }).waitFor({ state: 'visible' });
+  // 历史纯文本页可同时出现旧概览与新汇总表的同名标题，等待首个可见入口即可。
+  await page.getByText('Fouling overview', { exact: true }).first().waitFor({ state: 'visible' });
+  await page.getByText('Paint overview', { exact: true }).first().waitFor({ state: 'visible' });
   assert.ok((await node.getAttribute('class')).includes('radioBtnActive'), '检测报告节点未选中');
   console.log('检测报告已打开：' + job.uid);
   return { uid: job.uid, reportCount: report.reports.length, node: '检测报告', url: page.url() };

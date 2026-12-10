@@ -100,6 +100,17 @@ bash scripts/run.sh --set high-frequency-74
 
 运行根目录的 `run.webm` 包含本次所有账户和场景，`index.html` 提供一个播放器与场景时间点跳转，`chapters.json` 保存开始和结束时间。账户目录仍生成 `suite.json` 和场景截图、断言、API 路径记录，所有场景均引用同一个总视频。失败、未执行或缺失任何场景，整套结果都不会标为通过。
 
+## Slime-Algae 30 条系统用例
+
+已提供独立的 [Slime-Algae Playwright 入口与覆盖说明](./docs/slime-algae.md)。复用现有登录、UID 搜索、报告页面和录像，支持报告展示、编辑保存、客户 App 接口、下载文件名及 PDF 模板检查。默认 102 只读；写场景需显式开启，缺少样本或外部基线会记录 `BLOCKED`。
+
+```bash
+npm run test:slime-algae -- --fixtures fixtures/slime-algae.local.json --plan
+npm run test:slime-algae -- --fixtures fixtures/slime-algae.local.json --cases T1,T6,T8,T12,T14
+```
+
+配置模板见 [slime-algae.example.json](./fixtures/slime-algae.example.json)。完整矩阵逐条说明自动化范围；原生 App、发布审核生命周期和数据库零变更仍有独立前置。
+
 ## 目录
 
 - [元步骤](./steps/)：`login.cjs`、`search-job.cjs`、`open-inspection-report.cjs`。

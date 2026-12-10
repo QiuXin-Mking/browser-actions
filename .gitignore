@@ -6,3 +6,5 @@ playwright/.auth/
 !.env.example
 *.log
 accounts.local.json
+fixtures/*.local.json
+fixtures/evidence/

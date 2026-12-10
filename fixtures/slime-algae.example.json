@@ -1,0 +1,761 @@
+{
+  "synthetic": false,
+  "targets": {
+    "newMixed": {
+      "uid": "",
+      "partId": "2",
+      "partLabel": "Port Side",
+      "rawItems": [
+        {
+          "type": 4,
+          "ratio": 0.05
+        },
+        {
+          "type": 5,
+          "ratio": 0.1
+        }
+      ],
+      "displayItems": [
+        {
+          "type": 4,
+          "ratio": 0.15
+        }
+      ],
+      "names": {
+        "0": "Mussels",
+        "1": "Tubeworms",
+        "2": "Seagrass",
+        "3": "Tunicates",
+        "4": "Slime",
+        "5": "Algae",
+        "6": "Barnacles"
+      }
+    },
+    "newSlime": {
+      "uid": "",
+      "partId": "2",
+      "partLabel": "Port Side",
+      "rawItems": [
+        {
+          "type": 4,
+          "ratio": 0.1
+        }
+      ],
+      "displayItems": [
+        {
+          "type": 4,
+          "ratio": 0.1
+        }
+      ],
+      "names": {
+        "0": "Mussels",
+        "1": "Tubeworms",
+        "2": "Seagrass",
+        "3": "Tunicates",
+        "4": "Slime",
+        "5": "Algae",
+        "6": "Barnacles"
+      }
+    },
+    "newAlgae": {
+      "uid": "",
+      "partId": "2",
+      "partLabel": "Port Side",
+      "rawItems": [
+        {
+          "type": 5,
+          "ratio": 0.1
+        }
+      ],
+      "displayItems": [
+        {
+          "type": 4,
+          "ratio": 0.1
+        }
+      ],
+      "names": {
+        "0": "Mussels",
+        "1": "Tubeworms",
+        "2": "Seagrass",
+        "3": "Tunicates",
+        "4": "Slime",
+        "5": "Algae",
+        "6": "Barnacles"
+      }
+    },
+    "newCrowded": {
+      "uid": "",
+      "partId": "2",
+      "partLabel": "Port Side",
+      "rawItems": [
+        {
+          "type": 4,
+          "ratio": 0.05
+        },
+        {
+          "type": 5,
+          "ratio": 0.1
+        },
+        {
+          "type": 2,
+          "ratio": 0.031
+        },
+        {
+          "type": 3,
+          "ratio": 0.041
+        },
+        {
+          "type": 1,
+          "ratio": 0.051
+        },
+        {
+          "type": 6,
+          "ratio": 0.061
+        }
+      ],
+      "displayItems": [
+        {
+          "type": 4,
+          "ratio": 0.15
+        },
+        {
+          "type": 2,
+          "ratio": 0.031
+        },
+        {
+          "type": 3,
+          "ratio": 0.041
+        },
+        {
+          "type": 1,
+          "ratio": 0.051
+        },
+        {
+          "type": 6,
+          "ratio": 0.061
+        }
+      ],
+      "names": {
+        "0": "Mussels",
+        "1": "Tubeworms",
+        "2": "Seagrass",
+        "3": "Tunicates",
+        "4": "Slime",
+        "5": "Algae",
+        "6": "Barnacles"
+      }
+    },
+    "historical": {
+      "uid": "",
+      "partId": "2",
+      "partLabel": "Port Side",
+      "rawItems": [
+        {
+          "type": 4,
+          "ratio": 0.05
+        },
+        {
+          "type": 5,
+          "ratio": 0.1
+        }
+      ],
+      "displayItems": [
+        {
+          "type": 4,
+          "ratio": 0.15
+        }
+      ],
+      "names": {
+        "0": "Mussels",
+        "1": "Tubeworms",
+        "2": "Seagrass",
+        "3": "Tunicates",
+        "4": "Slime",
+        "5": "Algae",
+        "6": "Barnacles"
+      }
+    },
+    "historicalText": {
+      "uid": "",
+      "partId": "2",
+      "partLabel": "Port Side",
+      "rawItems": [],
+      "displayItems": [],
+      "names": {
+        "0": "Mussels",
+        "1": "Tubeworms",
+        "2": "Seagrass",
+        "3": "Tunicates",
+        "4": "Slime",
+        "5": "Algae",
+        "6": "Barnacles"
+      }
+    },
+    "newInsert": {
+      "uid": "",
+      "partId": "2",
+      "partLabel": "Port Side",
+      "rawItems": [],
+      "displayItems": [],
+      "names": {
+        "0": "Mussels",
+        "1": "Tubeworms",
+        "2": "Seagrass",
+        "3": "Tunicates",
+        "4": "Slime",
+        "5": "Algae",
+        "6": "Barnacles"
+      }
+    },
+    "newEdit": {
+      "uid": "",
+      "partId": "2",
+      "partLabel": "Port Side",
+      "rawItems": [
+        {
+          "type": 4,
+          "ratio": 0.05
+        },
+        {
+          "type": 5,
+          "ratio": 0.1
+        }
+      ],
+      "displayItems": [
+        {
+          "type": 4,
+          "ratio": 0.15
+        }
+      ],
+      "names": {
+        "0": "Mussels",
+        "1": "Tubeworms",
+        "2": "Seagrass",
+        "3": "Tunicates",
+        "4": "Slime",
+        "5": "Algae",
+        "6": "Barnacles"
+      }
+    },
+    "newOtherEdit": {
+      "uid": "",
+      "partId": "2",
+      "partLabel": "Port Side",
+      "rawItems": [
+        {
+          "type": 4,
+          "ratio": 0.05
+        },
+        {
+          "type": 5,
+          "ratio": 0.1
+        },
+        {
+          "type": 6,
+          "ratio": 0.02
+        }
+      ],
+      "displayItems": [
+        {
+          "type": 4,
+          "ratio": 0.15
+        },
+        {
+          "type": 6,
+          "ratio": 0.02
+        }
+      ],
+      "names": {
+        "0": "Mussels",
+        "1": "Tubeworms",
+        "2": "Seagrass",
+        "3": "Tunicates",
+        "4": "Slime",
+        "5": "Algae",
+        "6": "Barnacles"
+      }
+    },
+    "historicalEdit": {
+      "uid": "",
+      "partId": "2",
+      "partLabel": "Port Side",
+      "rawItems": [
+        {
+          "type": 4,
+          "ratio": 0.05
+        },
+        {
+          "type": 5,
+          "ratio": 0.1
+        }
+      ],
+      "displayItems": [
+        {
+          "type": 4,
+          "ratio": 0.15
+        }
+      ],
+      "names": {
+        "0": "Mussels",
+        "1": "Tubeworms",
+        "2": "Seagrass",
+        "3": "Tunicates",
+        "4": "Slime",
+        "5": "Algae",
+        "6": "Barnacles"
+      }
+    },
+    "historicalRebuild": {
+      "uid": "",
+      "partId": "2",
+      "partLabel": "Port Side",
+      "rawItems": [
+        {
+          "type": 4,
+          "ratio": 0.05
+        },
+        {
+          "type": 5,
+          "ratio": 0.1
+        }
+      ],
+      "displayItems": [
+        {
+          "type": 4,
+          "ratio": 0.15
+        }
+      ],
+      "names": {
+        "0": "Mussels",
+        "1": "Tubeworms",
+        "2": "Seagrass",
+        "3": "Tunicates",
+        "4": "Slime",
+        "5": "Algae",
+        "6": "Barnacles"
+      }
+    },
+    "newClean": {
+      "uid": "",
+      "partId": "2",
+      "partLabel": "Port Side",
+      "rawItems": [
+        {
+          "type": 4,
+          "ratio": 0.05
+        },
+        {
+          "type": 5,
+          "ratio": 0.1
+        }
+      ],
+      "displayItems": [
+        {
+          "type": 4,
+          "ratio": 0.15
+        }
+      ],
+      "names": {
+        "0": "Mussels",
+        "1": "Tubeworms",
+        "2": "Seagrass",
+        "3": "Tunicates",
+        "4": "Slime",
+        "5": "Algae",
+        "6": "Barnacles"
+      },
+      "kind": "clean",
+      "phase": "before",
+      "parent": "newMixed"
+    },
+    "historicalClean": {
+      "uid": "",
+      "partId": "2",
+      "partLabel": "Port Side",
+      "rawItems": [
+        {
+          "type": 4,
+          "ratio": 0.05
+        },
+        {
+          "type": 5,
+          "ratio": 0.1
+        }
+      ],
+      "displayItems": [
+        {
+          "type": 4,
+          "ratio": 0.15
+        }
+      ],
+      "names": {
+        "0": "Mussels",
+        "1": "Tubeworms",
+        "2": "Seagrass",
+        "3": "Tunicates",
+        "4": "Slime",
+        "5": "Algae",
+        "6": "Barnacles"
+      },
+      "kind": "clean",
+      "phase": "before",
+      "parent": "historical"
+    },
+    "newPreview": {
+      "uid": "",
+      "partId": "2",
+      "partLabel": "Port Side",
+      "rawItems": [
+        {
+          "type": 4,
+          "ratio": 0.05
+        },
+        {
+          "type": 5,
+          "ratio": 0.1
+        }
+      ],
+      "displayItems": [],
+      "kind": "preview",
+      "parent": "newPublished",
+      "rawValue": [
+        "Port Side was observed with 5% slime and 10% algae."
+      ],
+      "displayValue": [
+        "Port Side was observed with 15% slime\\algae."
+      ],
+      "expectedMerge": true
+    },
+    "historicalPreview": {
+      "uid": "",
+      "partId": "2",
+      "partLabel": "Port Side",
+      "rawItems": [
+        {
+          "type": 4,
+          "ratio": 0.05
+        },
+        {
+          "type": 5,
+          "ratio": 0.1
+        }
+      ],
+      "displayItems": [],
+      "kind": "preview",
+      "parent": "historicalPublished",
+      "rawValue": [
+        "Port Side was observed with 5% slime and 10% algae."
+      ],
+      "displayValue": [
+        "Port Side was observed with 15% slime\\algae."
+      ],
+      "expectedMerge": false
+    },
+    "newPublished": {
+      "uid": "",
+      "partId": "2",
+      "partLabel": "Port Side",
+      "rawItems": [
+        {
+          "type": 4,
+          "ratio": 0.05
+        },
+        {
+          "type": 5,
+          "ratio": 0.1
+        }
+      ],
+      "displayItems": [
+        {
+          "type": 4,
+          "ratio": 0.15
+        }
+      ]
+    },
+    "historicalPublished": {
+      "uid": "",
+      "partId": "2",
+      "partLabel": "Port Side",
+      "rawItems": [
+        {
+          "type": 4,
+          "ratio": 0.05
+        },
+        {
+          "type": 5,
+          "ratio": 0.1
+        }
+      ],
+      "displayItems": []
+    },
+    "newPhoto": {
+      "uid": "",
+      "partId": "2",
+      "partLabel": "Port Side",
+      "rawItems": [
+        {
+          "type": 4,
+          "ratio": 0.05
+        },
+        {
+          "type": 5,
+          "ratio": 0.1
+        }
+      ],
+      "displayItems": [
+        {
+          "type": 4,
+          "ratio": 0.15
+        }
+      ],
+      "names": {
+        "0": "Mussels",
+        "1": "Tubeworms",
+        "2": "Seagrass",
+        "3": "Tunicates",
+        "4": "Slime",
+        "5": "Algae",
+        "6": "Barnacles"
+      },
+      "photoId": 0,
+      "photoTab": "Port Side",
+      "photoLine": "L3"
+    },
+    "historicalPhoto": {
+      "uid": "",
+      "partId": "2",
+      "partLabel": "Port Side",
+      "rawItems": [
+        {
+          "type": 4,
+          "ratio": 0.05
+        },
+        {
+          "type": 5,
+          "ratio": 0.1
+        }
+      ],
+      "displayItems": [
+        {
+          "type": 4,
+          "ratio": 0.15
+        }
+      ],
+      "names": {
+        "0": "Mussels",
+        "1": "Tubeworms",
+        "2": "Seagrass",
+        "3": "Tunicates",
+        "4": "Slime",
+        "5": "Algae",
+        "6": "Barnacles"
+      },
+      "photoId": 0,
+      "photoTab": "Port Side",
+      "photoLine": "L3"
+    },
+    "quantAlgae": {
+      "uid": "",
+      "partId": "2",
+      "partLabel": "Port Side",
+      "rawItems": [
+        {
+          "type": 5,
+          "ratio": 0.1
+        }
+      ],
+      "displayItems": [
+        {
+          "type": 4,
+          "ratio": 0.1
+        }
+      ]
+    },
+    "quantSlime": {
+      "uid": "",
+      "partId": "2",
+      "partLabel": "Port Side",
+      "rawItems": [
+        {
+          "type": 4,
+          "ratio": 0.1
+        }
+      ],
+      "displayItems": [
+        {
+          "type": 4,
+          "ratio": 0.1
+        }
+      ]
+    },
+    "quantHistorical": {
+      "uid": "",
+      "partId": "2",
+      "partLabel": "Port Side",
+      "rawItems": [
+        {
+          "type": 5,
+          "ratio": 0.1
+        }
+      ],
+      "displayItems": [],
+      "expectedMerge": false
+    },
+    "lifecycle": {
+      "uid": "",
+      "partId": "2",
+      "partLabel": "Port Side",
+      "rawItems": [
+        {
+          "type": 4,
+          "ratio": 0.05
+        },
+        {
+          "type": 5,
+          "ratio": 0.1
+        }
+      ],
+      "displayItems": [
+        {
+          "type": 4,
+          "ratio": 0.15
+        }
+      ],
+      "expectedMerge": true
+    }
+  },
+  "cases": {
+    "T3": {
+      "expectedText": ""
+    },
+    "T4": {
+      "expectedRating": 2
+    },
+    "T5": {
+      "target": "quantAlgae",
+      "comparisonTargets": [
+        "quantSlime",
+        "quantHistorical"
+      ],
+      "oracle": {
+        "mergedPercent": 4,
+        "historicalPercent": 5,
+        "source": "independent internal quant compute, explicit tier8 versus tier7, ship_type1 length229 speed12 paint_age2 parts port/starboard/bottom VLSFO coeff_version1",
+        "mergedDelta": 4.282736039000999,
+        "historicalDelta": 5.384011020458399
+      }
+    },
+    "T7": {
+      "afterItems": [
+        {
+          "type": 4,
+          "ratio": 0.15
+        }
+      ],
+      "expectedRating": 2
+    },
+    "T10": {
+      "afterItems": [
+        {
+          "type": 4,
+          "ratio": 0.2
+        }
+      ],
+      "expectedRating": 2
+    },
+    "T11": {
+      "afterItems": [
+        {
+          "type": 4,
+          "ratio": 0.05
+        },
+        {
+          "type": 5,
+          "ratio": 0.1
+        },
+        {
+          "type": 6,
+          "ratio": 0.2
+        }
+      ],
+      "afterRows": [
+        {
+          "label": "Slime\\Algae",
+          "percent": 15
+        },
+        {
+          "label": "Barnacles",
+          "percent": 20
+        }
+      ]
+    },
+    "T13": {
+      "baselineRating": null
+    },
+    "T15": {
+      "afterItems": [
+        {
+          "type": 4,
+          "ratio": 0.05
+        },
+        {
+          "type": 5,
+          "ratio": 0.2
+        }
+      ]
+    },
+    "T24": {
+      "expectedHoverRows": [
+        {
+          "label": "Slime",
+          "percent": 5
+        },
+        {
+          "label": "Algae",
+          "percent": 10
+        }
+      ]
+    },
+    "T25": {
+      "baselineSha256": ""
+    },
+    "T28": {
+      "partTitle": "PORT",
+      "expectedCloudBiofoulings": [
+        {
+          "id": 3,
+          "name": "Slime",
+          "percent": 5
+        },
+        {
+          "id": 4,
+          "name": "Algae",
+          "percent": 10
+        }
+      ]
+    },
+    "T29": {
+      "evidence": {
+        "before": "evidence/before.json",
+        "after": "evidence/after.json"
+      }
+    },
+    "T30": {
+      "baselineValue": []
+    },
+    "T19": {
+      "insertPhoto": true,
+      "verifyCreation": true
+    },
+    "T27": {
+      "notificationIsolation": "published-client-app-false",
+      "deniedRoleCode": 40013,
+      "secondTarget": "quantHistorical",
+      "expectedApprovedLines": 5
+    }
+  },
+  "notes": [
+    "示例UID与照片ID留空，需独立102样本；量化预期仅对应已声明的229m/三板/系数版本1。",
+    "实际固定QX31..46配置见slime-algae.synthetic-102.json；T25/T29部署前基线不得倒填。"
+  ]
+}
