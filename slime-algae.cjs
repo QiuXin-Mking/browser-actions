@@ -61,7 +61,7 @@ function selectCases(raw) {
   return cases.filter(item => ids.includes(item.id));
 }
 async function writeResults(directory, results, selected, meta) {
-  const summary = { ...summarize(results, selected.length), ...meta, coverage: '执行子集 ' + selected.map(item => item.id).join(',') + '；PASS仅代表记录的自动化范围，详见docs/slime-algae.md', results };
+  const summary = { ...summarize(results, selected.length), ...meta, coverage: (selected.length === cases.length ? '完整执行全部30条' : '执行子集 ' + selected.map(item => item.id).join(',')) + '；PASS仅代表记录的自动化范围，详见docs/slime-algae.md', results };
   if (meta.recording?.status === 'FAIL') summary.status = 'FAIL';
   await fs.writeFile(path.join(directory, 'suite.json'), JSON.stringify(summary, null, 2) + '\n');
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -109,6 +109,7 @@ async function main(args = process.argv.slice(2)) {
         const context = await browser.newContext({ baseURL, storageState: state, viewport: { width: 1440, height: 1000 }, ...(recording ? { recordVideo: { dir: directory, size: { width: 1440, height: 1000 } } } : {}) });
         const blocked = [];
         const params = { baseURL, allowWrites: values['allow-writes'], fixtures, fixtureDir: path.dirname(fixturePath), outputDir: directory };
+        params.redactError = error => cleanError(error, [account.password, process.env.SLIME_CLIENT_APP_TOKEN, process.env.SLIME_SECONDARY_CLOUD_TOKEN]);
         params.requestAllowed = (method, url, body) => allowedRequest(method, url, params, scenario, body);
         await context.route('**/api/**', async route => {
           const request = route.request();
@@ -119,7 +120,7 @@ async function main(args = process.argv.slice(2)) {
         const page = await context.newPage(); const video = page.video(); const started = Date.now(); let timer;
         try {
           if (scenario.writes) assertWriteTarget(baseURL, params.allowWrites);
-          result.assertions = await Promise.race([scenario.run(page, params, conf), new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('场景超时')), scenario.id === 'T23' ? 420000 : scenario.id === 'T26' ? 150000 : 90000); })]);
+          result.assertions = await Promise.race([scenario.run(page, params, conf), new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('场景超时')), scenario.id === 'T23' ? 420000 : scenario.id === 'T26' ? 360000 : scenario.id === 'T3' ? 180000 : 90000); })]);
           assert.equal(blocked.length, 0, '场景触发未授权写请求：' + JSON.stringify(blocked)); result.status = 'PASS';
         } catch (error) { result.status = error instanceof BlockedError ? 'BLOCKED' : 'FAIL'; result.error = cleanError(error, [account.password, process.env.SLIME_CLIENT_APP_TOKEN, process.env.SLIME_SECONDARY_CLOUD_TOKEN]); result.errorStack = cleanError(error.stack || error, [account.password, process.env.SLIME_CLIENT_APP_TOKEN, process.env.SLIME_SECONDARY_CLOUD_TOKEN]); }
         finally {

@@ -29,7 +29,9 @@
         "4": "Slime",
         "5": "Algae",
         "6": "Barnacles"
-      }
+      },
+      "pdfSelector": "[data-page-wrapper]:has(h1):has-text(\"OPERATIONSUMMARY\") >> nth=1",
+      "pdfPartLabel": "Port Side"
     },
     "newSlime": {
       "uid": "",
@@ -55,7 +57,12 @@
         "4": "Slime",
         "5": "Algae",
         "6": "Barnacles"
-      }
+      },
+      "pdfSelector": "[data-page-wrapper]:has(h1):has-text(\"OPERATIONSUMMARY\") >> nth=1",
+      "pdfPartLabel": "Port Side",
+      "expectedPdfText": [
+        "10% Slime/Algae"
+      ]
     },
     "newAlgae": {
       "uid": "",
@@ -81,7 +88,12 @@
         "4": "Slime",
         "5": "Algae",
         "6": "Barnacles"
-      }
+      },
+      "pdfSelector": "[data-page-wrapper]:has(h1):has-text(\"OPERATIONSUMMARY\") >> nth=1",
+      "pdfPartLabel": "Port Side",
+      "expectedPdfText": [
+        "10% Slime/Algae"
+      ]
     },
     "newCrowded": {
       "uid": "",
@@ -173,7 +185,9 @@
         "4": "Slime",
         "5": "Algae",
         "6": "Barnacles"
-      }
+      },
+      "pdfSelector": "[data-page-wrapper]:has(h1):has-text(\"OPERATIONSUMMARY\") >> nth=1",
+      "pdfPartLabel": "Port Side"
     },
     "historicalText": {
       "uid": "",
@@ -189,7 +203,12 @@
         "4": "Slime",
         "5": "Algae",
         "6": "Barnacles"
-      }
+      },
+      "pdfSelector": "[data-page-wrapper]:has(div > span:text-is(\"1.3\") + span:text-is(\"Fouling overview\"))",
+      "pdfVerbatim": true,
+      "expectedPdfText": [
+        "Port Side was observed with 5% slime and 10% algae."
+      ]
     },
     "newInsert": {
       "uid": "",
@@ -422,7 +441,7 @@
         "Port Side was observed with 5% slime and 10% algae."
       ],
       "displayValue": [
-        "Port Side was observed with 15% slime\\algae."
+        "Port Side was observed with 15% slime/algae."
       ],
       "expectedMerge": true
     },
@@ -447,7 +466,7 @@
         "Port Side was observed with 5% slime and 10% algae."
       ],
       "displayValue": [
-        "Port Side was observed with 15% slime\\algae."
+        "Port Side was observed with 15% slime/algae."
       ],
       "expectedMerge": false
     },
@@ -622,11 +641,172 @@
         }
       ],
       "expectedMerge": true
+    },
+    "newAutoCrowded": {
+      "uid": "",
+      "partId": "2",
+      "partLabel": "Port Side",
+      "photoId": 0,
+      "rawItems": [
+        {
+          "type": 4,
+          "ratio": 0.0551
+        },
+        {
+          "type": 5,
+          "ratio": 0.1009
+        },
+        {
+          "type": 6,
+          "ratio": 0.02
+        },
+        {
+          "type": 0,
+          "ratio": 0.03
+        },
+        {
+          "type": 1,
+          "ratio": 0.04
+        },
+        {
+          "type": 2,
+          "ratio": 0.05
+        }
+      ],
+      "displayItems": [
+        {
+          "type": 0,
+          "ratio": 0.03
+        },
+        {
+          "type": 1,
+          "ratio": 0.04
+        },
+        {
+          "type": 2,
+          "ratio": 0.05
+        },
+        {
+          "type": 4,
+          "ratio": 0.15
+        },
+        {
+          "type": 6,
+          "ratio": 0.02
+        }
+      ],
+      "names": {
+        "0": "Mussels",
+        "1": "Tubeworms",
+        "2": "Seagrass",
+        "6": "Barnacles"
+      }
+    },
+    "autoCrowdedTemplate": {
+      "uid": "",
+      "partId": "2",
+      "partLabel": "Port Side",
+      "photoId": 0,
+      "rawItems": [
+        {
+          "type": 4,
+          "ratio": 0.0551
+        },
+        {
+          "type": 5,
+          "ratio": 0.1009
+        },
+        {
+          "type": 6,
+          "ratio": 0.02
+        },
+        {
+          "type": 0,
+          "ratio": 0.03
+        },
+        {
+          "type": 1,
+          "ratio": 0.04
+        },
+        {
+          "type": 2,
+          "ratio": 0.05
+        }
+      ],
+      "displayItems": [
+        {
+          "type": 0,
+          "ratio": 0.03
+        },
+        {
+          "type": 1,
+          "ratio": 0.04
+        },
+        {
+          "type": 2,
+          "ratio": 0.05
+        },
+        {
+          "type": 4,
+          "ratio": 0.15
+        },
+        {
+          "type": 6,
+          "ratio": 0.02
+        }
+      ],
+      "names": {
+        "0": "Mussels",
+        "1": "Tubeworms",
+        "2": "Seagrass",
+        "6": "Barnacles"
+      },
+      "pdfSelector": "[data-page-wrapper]:has(h1):has-text(\"OPERATIONSUMMARY\") >> nth=1",
+      "pdfPartLabel": "Port Side",
+      "expectedPdfText": [
+        "15% Slime/Algae",
+        "5% Seagrass",
+        "4% Tubeworms",
+        "3% Mussels",
+        "2% Barnacles"
+      ],
+      "expectedPdfItemCount": 5
+    },
+    "newCleanCreation": {
+      "uid": "",
+      "kind": "clean",
+      "partId": "5",
+      "parent": "quantAlgae"
+    },
+    "historicalCleanCreation": {
+      "uid": "",
+      "kind": "clean",
+      "partId": "5",
+      "parent": "quantHistorical"
     }
   },
   "cases": {
     "T3": {
-      "expectedText": ""
+      "expectedText": "",
+      "autoTarget": "newAutoCrowded",
+      "expectedAutoSlot": [
+        {
+          "type": 4,
+          "ratio": 0.156
+        },
+        {
+          "type": 2,
+          "ratio": 0.05
+        },
+        {
+          "type": 1,
+          "ratio": 0.04
+        },
+        {
+          "type": 0,
+          "ratio": 0.03
+        }
+      ]
     },
     "T4": {
       "expectedRating": 2
@@ -680,7 +860,7 @@
       ],
       "afterRows": [
         {
-          "label": "Slime\\Algae",
+          "label": "Slime/Algae",
           "percent": 15
         },
         {
@@ -752,10 +932,48 @@
       "deniedRoleCode": 40013,
       "secondTarget": "quantHistorical",
       "expectedApprovedLines": 5
+    },
+    "T17": {
+      "creationTarget": "newCleanCreation"
+    },
+    "T18": {
+      "creationTarget": "historicalCleanCreation"
+    },
+    "T26": {
+      "templateTargets": [
+        {
+          "id": "new-mixed",
+          "target": "newMixed"
+        },
+        {
+          "id": "historical-mixed",
+          "target": "historical"
+        },
+        {
+          "id": "single-slime",
+          "target": "newSlime"
+        },
+        {
+          "id": "single-algae",
+          "target": "newAlgae"
+        },
+        {
+          "id": "historical-text",
+          "target": "historicalText"
+        },
+        {
+          "id": "automatic-overview",
+          "target": "autoCrowdedTemplate",
+          "automaticOverview": true
+        }
+      ]
     }
   },
   "notes": [
     "示例UID与照片ID留空，需独立102样本；量化预期仅对应已声明的229m/三板/系数版本1。",
-    "实际固定QX31..46配置见slime-algae.synthetic-102.json；T25/T29部署前基线不得倒填。"
+    "实际固定QX31..46配置见slime-algae.synthetic-102.json；T25/T29部署前基线不得倒填。",
+    "扩展回放前再运行tool/slime_algae_expansion_fixtures.py --apply --reset-targets：仅初始化QX47自动原始输入，并删除QX43/46自有clean文档验证真实懒创建，不执行开始清洗。",
+    "展示严格Slime/Algae正斜杠；2026-12-10前旧部署会真实失败，不接受旧反斜杠。",
+    "T3 manual-overview不裁剪；独立automatic-slot检查真实照片自动聚合的逐线四项上限，NTS自动Overview五项另在T26 automatic-overview记录，LINE四项模板未验证。"
   ]
 }

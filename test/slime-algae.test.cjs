@@ -11,12 +11,12 @@ test('30 个源用例均有独立编号与执行函数；生命周期未授权�
   await assert.rejects(cases.find(x => x.id === 'T29').run(), A.BlockedError);
 });
 test('合并断言能拒绝漏求和、type5未合并、错误斜杠和静默空响应', () => {
-  const group = { items: [{ type: 4, ratio: .05 }, { type: 5, ratio: .1 }], display_items: [{ type: 4, ratio: .15 }], display_value: ['Port Side was observed with 15% slime\\algae.'] };
+  const group = { items: [{ type: 4, ratio: .05 }, { type: 5, ratio: .1 }], display_items: [{ type: 4, ratio: .15 }], display_value: ['Port Side was observed with 15% slime\/algae.'] };
   A.assertMerged(group, [{ type: 4, ratio: .15 }]);
   assert.throws(() => A.assertMerged({ ...group, display_items: [{ type: 4, ratio: .05 }] }, [{ type: 4, ratio: .15 }]));
   assert.throws(() => A.assertMerged({ ...group, display_items: group.items }, group.items));
-  assert.throws(() => A.assertMerged({ ...group, display_value: ['15% slime/algae.'] }, [{ type: 4, ratio: .15 }]));
-  assert.throws(() => A.assertMerged({ ...group, display_value: ['15% slime\\algae and 10% algae.'] }, [{ type: 4, ratio: .15 }]));
+  assert.throws(() => A.assertMerged({ ...group, display_value: ['15% slime\\algae.'] }, [{ type: 4, ratio: .15 }]));
+  assert.throws(() => A.assertMerged({ ...group, display_value: ['15% slime\/algae and 10% algae.'] }, [{ type: 4, ratio: .15 }]));
   assert.throws(() => A.assertMerged({}, []));
 });
 test('历史缺省 false、空 protobuf 投影合法；非空投影/翻转/重复目标必须失败', () => {
@@ -25,7 +25,7 @@ test('历史缺省 false、空 protobuf 投影合法；非空投影/翻转/重�
   A.assertHistorical(report, target);
   A.assertPairs(report.test_result.cleaning_ratio[0].items, [{ type: 5, ratio: .1 }]);
   assert.throws(() => A.assertHistorical({ ...report, inspection_config: { slime_algae_merge: true } }, target));
-  assert.throws(() => A.assertHistorical({ test_result: { cleaning_ratio: [{ id: '2', display_value: ['15% slime\\algae'] }] } }, target));
+  assert.throws(() => A.assertHistorical({ test_result: { cleaning_ratio: [{ id: '2', display_value: ['15% slime\/algae'] }] } }, target));
   assert.throws(() => A.groupOf({ test_result: { cleaning_ratio: [{ id: '2' }, { id: '2' }] } }, target));
   assert.throws(() => A.groupOf(report, { partId: '9' }), A.BlockedError);
 });
@@ -49,7 +49,7 @@ test('preview标志只读preview_config，历史缺省false且不误用检测/�
   assert.equal(A.flagOf({ slime_algae_merge: true }, 'clean'), true);
 });
 test('API正确也不能掩盖UI重复4/5行或第五行', () => {
-  const merged = 'Slime\\Algae';
+  const merged = 'Slime/Algae';
   A.assertVisibleMarineLabels([merged, 'Barnacles'], [merged]);
   assert.throws(() => A.assertVisibleMarineLabels([merged, 'Slime', 'Algae'], [merged]));
   assert.throws(() => A.assertVisibleMarineLabels([merged, merged], [merged]));
@@ -59,7 +59,7 @@ test('悬停明细把比例绑定物种行，交换5%/10%即失败', () => {
   const expected = [{ label: 'Slime', percent: 5 }, { label: 'Algae', percent: 10 }];
   A.assertHoverRows([{ label: 'Slime', amount: '5%' }, { label: 'Algae', amount: '10%' }], expected);
   assert.throws(() => A.assertHoverRows([{ label: 'Slime', amount: '10%' }, { label: 'Algae', amount: '5%' }], expected));
-  assert.throws(() => A.assertHoverRows([{ label: 'Slime\\Algae', amount: '15%' }], expected));
+  assert.throws(() => A.assertHoverRows([{ label: 'Slime/Algae', amount: '15%' }], expected));
 });
 test('102写入需双门禁，其他源和74重建均拒绝；只放行当前场景的必要写', () => {
   const params = { baseURL: 'http://192.168.2.102', allowWrites: true, currentJobId: '9036', currentJobUid: 'QX36' };
@@ -132,7 +132,7 @@ test('部署前后外部证据比较拒绝DDL/存量/AI/环境/时间差异', as
     await assert.rejects(verifyExternalEvidence(params, conf), A.BlockedError);
     await fs.writeFile(path.join(directory, 'after.json'), JSON.stringify(after()));
     assert.equal((await verifyExternalEvidence(params, conf)).environment, '192.168.2.102');
-    for (const mutate of [value => { value.tables.enum_biofouling.ddlSha256 = 'e'.repeat(64); }, value => { value.tables.mobilization_biofouling.rowsSha256 = 'f'.repeat(64); }, value => { value.aiLabels[1].name = 'Slime\\Algae'; }, value => { value.aiLabels.pop(); }, value => { value.environment = '192.168.2.74'; }, value => { value.capturedAt = baseline.capturedAt; }]) {
+    for (const mutate of [value => { value.tables.enum_biofouling.ddlSha256 = 'e'.repeat(64); }, value => { value.tables.mobilization_biofouling.rowsSha256 = 'f'.repeat(64); }, value => { value.aiLabels[1].name = 'Slime/Algae'; }, value => { value.aiLabels.pop(); }, value => { value.environment = '192.168.2.74'; }, value => { value.capturedAt = baseline.capturedAt; }]) {
       const value = after(); mutate(value); await fs.writeFile(path.join(directory, 'after.json'), JSON.stringify(value));
       await assert.rejects(verifyExternalEvidence(params, conf));
     }
@@ -149,7 +149,7 @@ test('量化三路对照拒绝仍按Algae宏观计算或缺乏可区分预期', 
   assert.throws(() => A.assertFuelContrast(rows, { mergedPercent: 4, historicalPercent: 4 }), A.BlockedError);
 });
 test('预览text-only契约保存原4/5原文、只投影合并文字，错误继承必须失败', () => {
-  const target = { kind: 'preview', partId: '2', rawValue: ['5% slime and 10% algae'], displayValue: ['15% slime\\algae'] };
+  const target = { kind: 'preview', partId: '2', rawValue: ['5% slime and 10% algae'], displayValue: ['15% slime\/algae'] };
   const group = { id: '2', value: target.rawValue, display_value: target.displayValue };
   const report = { preview_config: { slime_algae_merge: true }, test_result: { cleaning_ratio: [group] } };
   A.assertPreviewText(report, target, true);
@@ -188,4 +188,83 @@ test('真实预检创建需独立新鲜absent快照，已有/重复/过期/错�
     const changed = structuredClone(snapshot); mutate(changed); assert.throws(() => A.previewCreationEvidence(changed, 'QX41'), A.BlockedError);
   }
   assert.throws(() => A.previewCreationEvidence({ ...snapshot, reports: [{ uid: 'QX41', mobi_id: '1454', absent: true }] }, 'QX41'));
+});
+
+test('新正斜杠模板/API明确拒绝旧反斜杠，历史原文不能被合并', () => {
+  const target = { expectedPdfText: ['10% Slime/Algae'] };
+  A.assertTemplateText('Port Side 10% Slime/Algae', target, true);
+  assert.throws(() => A.assertTemplateText('Port Side 10% Slime' + String.fromCharCode(92) + 'Algae', target, true));
+  assert.throws(() => A.assertVisibleMarineLabels(['Slime/Algae', 'Slime' + String.fromCharCode(92) + 'Algae'], ['Slime/Algae']));
+  const old = { expectedPdfText: ['Port Side was observed with 5% slime and 10% algae.'] };
+  A.assertTemplateText(old.expectedPdfText[0], old, false);
+  assert.throws(() => A.assertTemplateText('Port Side was observed with 15% slime/algae.', old, false));
+});
+
+test('LINE原始合计保留0.156，display与模板仍15%；预期来自固定RAW_ITEMS', () => {
+  for (const file of ['../fixtures/slime-algae.synthetic-102.json', '../fixtures/slime-algae.example.json']) {
+    const fixture = require(file);
+    const input = fixture.targets.newAutoCrowded.rawItems;
+    const total = input.filter(item => [4, 5].includes(item.type)).reduce((sum, item) => sum + item.ratio, 0);
+    assert.equal(total, .0551 + .1009); assert.equal(total, .156);
+    assert.equal(fixture.cases.T3.expectedAutoSlot[0].ratio, total);
+    assert.equal(fixture.targets.newAutoCrowded.displayItems.find(item => item.type === 4).ratio, .15);
+    assert.equal(Math.floor((total + 1e-6) * 100), 15);
+    assert.equal(fixture.cases.T26.templateTargets.find(item => item.id === 'automatic-overview').automaticOverview, true);
+    assert.deepEqual(fixture.targets.autoCrowdedTemplate.expectedPdfText, ['15% Slime/Algae', '5% Seagrass', '4% Tubeworms', '3% Mussels', '2% Barnacles']);
+    assert.equal(fixture.targets.autoCrowdedTemplate.expectedPdfItemCount, 5);
+    A.assertPairs([{ type: 4, ratio: .1560000032 }], [{ type: 4, ratio: total }]);
+    assert.throws(() => A.assertPairs([{ type: 4, ratio: .15 }], [{ type: 4, ratio: total }]));
+  }
+});
+test('仅确定LINE protobuf标量节点将省略type映射0，通用items缺type仍失败', () => {
+  const actual = A.lineSummaryItems([{ type: 4, attributes: { ratio: .156 } }, { attributes: { ratio: .03 } }]);
+  A.assertPairs(actual, [{ type: 4, ratio: .156 }, { type: 0, ratio: .03 }]);
+  assert.throws(() => A.lineSummaryItems([{ type: null, attributes: { ratio: .03 } }]));
+  assert.throws(() => A.lineSummaryItems([{ type: { value: 0 }, attributes: { ratio: .03 } }]));
+  assert.throws(() => A.assertPairs([{ ratio: .03 }], [{ type: 0, ratio: .03 }]));
+});
+test('模板来源只保留origin/pathname/mobi_id，拒绝非102与错误目标且不落token', () => {
+  const { sanitizedTemplateSource, assertTemplateSource } = require('../lib/slime-algae-browser.cjs');
+  const source = sanitizedTemplateSource('http://192.168.2.102:3200/report/v1/preview?mobi_id=9047&token=secret-token&other=private-value#secret-fragment');
+  assert.deepEqual(source, { origin: 'http://192.168.2.102:3200', pathname: '/report/v1/preview', mobi_id: '9047' });
+  assertTemplateSource(source, 9047); assert.doesNotMatch(JSON.stringify(source), /token|private|fragment/);
+  assert.throws(() => assertTemplateSource({ ...source, origin: 'http://192.168.2.74' }, 9047));
+  assert.throws(() => assertTemplateSource({ ...source, origin: 'http://192.168.2.102.example.com' }, 9047));
+  assert.throws(() => assertTemplateSource(source, 1581));
+});
+
+test('自动Overview模板必须五项且显示整数15%，不可把LINE cap套在原始照片格', () => {
+  const target = require('../fixtures/slime-algae.synthetic-102.json').targets.autoCrowdedTemplate;
+  const text = 'Port Side 15% Slime/Algae, 5% Seagrass, 4% Tubeworms, 3% Mussels and 2% Barnacles';
+  A.assertTemplateText(text, target, true);
+  assert.throws(() => A.assertTemplateText(text.replace('15%', '15.6%'), target, true));
+  assert.throws(() => A.assertTemplateText(text + ', 1% Tunicates', target, true));
+  assert.throws(() => A.assertTemplateText(text.replace(' and 2% Barnacles', ''), target, true));
+});
+
+test('PDF比例物种token拒绝整数/小数尾部、负号及更长物种名的子串误匹配', () => {
+  const target = require('../fixtures/slime-algae.synthetic-102.json').targets.autoCrowdedTemplate;
+  const valid = 'Port Side 15% Slime/Algae, 5% Seagrass, 4% Tubeworms, 3% Mussels and 2% Barnacles';
+  A.assertTemplateText(valid, target, true);
+  const invalid = [
+    'Port Side 15% Slime/Algae, 15% Seagrass, 14% Tubeworms, 13% Mussels and 12% Barnacles',
+    valid.replace('5% Seagrass', '15% Seagrass'),
+    valid.replace('5% Seagrass', '105% Seagrass'),
+    valid.replace('4% Tubeworms', '14% Tubeworms'),
+    valid.replace('5% Seagrass', '15.5% Seagrass'),
+    valid.replace('5% Seagrass', '.5% Seagrass'),
+    valid.replace('5% Seagrass', '-5% Seagrass'),
+    valid.replace('5% Seagrass', '- 5% Seagrass'),
+    valid.replace('5% Seagrass', '−5% Seagrass'),
+    valid.replace('5% Seagrass', '－5% Seagrass'),
+    valid.replace('5% Seagrass', '0–5% Seagrass'),
+    valid.replace('Seagrass', 'SeagrassExtra'),
+    valid.replace('Seagrass', 'Seagrass Extra'),
+    valid.replace('Seagrass', 'Seagrass-Variant'),
+    valid.replace('Slime/Algae', 'Slime/AlgaeExtra'),
+  ];
+  for (const text of invalid) assert.throws(() => A.assertTemplateText(text, target, true), text);
+  A.assertTemplateText('Port Side 5% Slime and 10% Algae.', { expectedPdfText: ['5% Slime', '10% Algae'] }, false);
+  assert.throws(() => A.assertTemplateText('Port Side 15% Slime and 10% Algae.', { expectedPdfText: ['5% Slime', '10% Algae'] }, false));
+  assert.throws(() => A.assertTemplateText('Port Side 5% Slime/Algae and 10% Algae.', { expectedPdfText: ['5% Slime', '10% Algae'] }, false));
 });

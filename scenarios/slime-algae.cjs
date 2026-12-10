@@ -4,9 +4,10 @@ const crypto = require('node:crypto');
 const { readAppJob } = require('../steps/read-app-job.cjs');
 const A = require('../lib/slime-algae-assertions.cjs');
 const B = require('../lib/slime-algae-browser.cjs');
+const { runSubchecks } = require('../lib/slime-algae-subchecks.cjs');
 const titles = ['同时出现求和', '单一类别', '向下取整与四条上限', 'Algae 按微观评级', '节油量化', '新报告下拉一个选项', '新录入 type4', '编辑合并一行', '未修改确认保留原值', '修改合并行转换 type4', '只改其它行不折叠', '历史展示分开', '历史评级不变', '历史下拉两个选项', '历史 Algae 可保存', '历史不生成展示投影', '新清洗继承', '历史清洗继承', '新旧预览继承', '历史重建不翻转', '客户 App 新报告接口', '客户 App 历史接口', '照片单张及打包文件名', '照片悬停原始明细', '已发布 PDF 字节不变', '新旧 PDF 模板重新渲染', '发布审核驳回重发回归', '报告与云 App 语义一致', 'MySQL 与 AI 零变更', '历史纯文本不改写'];
 const defaults = { T1: 'newMixed', T2: 'newSlime', T3: 'newCrowded', T4: 'newAlgae', T5: 'newAlgae', T6: 'newMixed', T7: 'newInsert', T8: 'newMixed', T9: 'newMixed', T10: 'newEdit', T11: 'newOtherEdit', T12: 'historical', T13: 'historical', T14: 'historical', T15: 'historicalEdit', T16: 'historical', T17: 'newClean', T18: 'historicalClean', T19: 'newPreview', T20: 'historicalRebuild', T21: 'newPublished', T22: 'historicalPublished', T23: 'newPhoto', T24: 'newPhoto', T25: 'historicalPublished', T26: 'newMixed', T27: 'lifecycle', T28: 'newPublished', T30: 'historicalText' };
-const writeCases = new Set(['T7', 'T9', 'T10', 'T11', 'T15', 'T19', 'T20', 'T23', 'T27']);
+const writeCases = new Set(['T7', 'T9', 'T10', 'T11', 'T15', 'T17', 'T18', 'T19', 'T20', 'T23', 'T27']);
 function configFor(fixtures, id) {
   const options = fixtures.cases?.[id] || {};
   const name = options.target || defaults[id];
@@ -21,8 +22,8 @@ function expectedMerged(target, group) {
   A.requireFixture(target.displayItems?.length, '需要 fixture.displayItems 独立期望');
   A.assertMerged(group, target.displayItems);
 }
-async function opened(page, params, conf) {
-  const result = await B.openTarget(page, conf.target, params.outputDir);
+async function opened(page, params, conf, options) {
+  const result = await B.openTarget(page, conf.target, params.outputDir, options);
   params.currentJobId = String(result.job.id); params.currentJobUid = result.job.uid;
   return result;
 }
@@ -30,7 +31,7 @@ function requireNew(report, target) { assert.equal(A.flagOf(report, target.kind)
 function requireMixed(target) { A.requireFixture(target.rawItems?.some(x => A.code(x.type) === 4) && target.rawItems.some(x => A.code(x.type) === 5), '需同时有 Slime 与 Algae 的样本'); }
 async function checkNew(page, params, conf) { const o = await opened(page, params, conf); requireNew(o.report, o.target); expectedMerged(o.target, o.group); return o; }
 function displayRows(target) {
-  return target.displayItems.map(item => ({ label: A.code(item.type) === 4 ? 'Slime\\Algae' : A.requireFixture(target.names?.[A.code(item.type)], '需为其它物种配置 names'), percent: Math.floor((item.ratio + 1e-6) * 100) }));
+  return target.displayItems.map(item => ({ label: A.code(item.type) === 4 ? 'Slime/Algae' : A.requireFixture(target.names?.[A.code(item.type)], '需为其它物种配置 names'), percent: Math.floor((item.ratio + 1e-6) * 100) }));
 }
 async function historical(page, params, conf) { const o = await opened(page, params, conf); A.assertHistorical(o.report, o.target); sample(o.group, o.target.rawItems); return o; }
 function rawMarine(group) { return (group.items || []).filter(item => [4, 5].includes(A.code(item.type))); }
@@ -52,10 +53,11 @@ async function writeEdit(page, params, conf, mode) {
     await group.getByRole('button', { name: '为' + o.target.partLabel + '新增记录', exact: true }).click();
     const row = B.itemRows(group).last();
     await row.locator('.arco-select').click();
-    await page.locator('.arco-select-popup:visible').getByText('Slime\\Algae', { exact: true }).click();
+    const option = page.locator('.arco-select-popup:visible').getByText('Slime/Algae', { exact: true });
+    assert.equal(await option.count(), 1, '新录入下拉缺少正斜杠Slime/Algae选项'); await option.click();
     await row.getByPlaceholder('请输入比例', { exact: true }).fill('15');
   } else if (mode !== 'unchanged') {
-    const label = mode === 'other' ? 'Barnacles' : mode === 'historical' ? 'Algae' : 'Slime\\Algae';
+    const label = mode === 'other' ? 'Barnacles' : mode === 'historical' ? 'Algae' : 'Slime/Algae';
     const row = await B.editRow(root, o.target, label);
     await row.getByPlaceholder('请输入比例', { exact: true }).fill(String(conf.percent ?? 20));
   }
@@ -74,7 +76,7 @@ async function writeEdit(page, params, conf, mode) {
     A.requireFixture(Number.isInteger(conf.expectedRating), '需独立配置保存后的 expectedRating');
     assert.equal(fresh.group.rating, conf.expectedRating);
   }
-  await B.assertVisibleRows(page, { ...o, target: o.target }, conf.afterRows || (mode === 'unchanged' ? displayRows(o.target) : [{ label: mode === 'historical' ? 'Algae' : 'Slime\\Algae', percent: conf.percent ?? (mode === 'insert' ? 15 : 20) }]));
+  await B.assertVisibleRows(page, { ...o, target: o.target }, conf.afterRows || (mode === 'unchanged' ? displayRows(o.target) : [{ label: mode === 'historical' ? 'Algae' : 'Slime/Algae', percent: conf.percent ?? (mode === 'insert' ? 15 : 20) }]));
   return { uid: o.job.uid, surface: 'UI + real request payload + API reload', databaseVerified: false, submitted: !!fresh.submitted, items: A.itemPairs(fresh.group.items) };
 }
 async function clientReport(page, params, conf) {
@@ -102,6 +104,42 @@ async function inherited(page, params, conf, expected) {
   assert.equal(A.flagOf(o.report, o.target.kind), expected);
   if (expected) expectedMerged(o.target, o.group); else { A.assertHistorical(o.report, o.target); sample(o.group, o.target.rawItems); }
   return { uid: o.job.uid, kind: o.target.kind, inherited: expected, surface: 'existing report API', creationExecuted: false, pdfVerified: false };
+}
+async function createdClean(page, params, target, expected) {
+  A.assertWriteTarget(params.baseURL, params.allowWrites);
+  const snapshot = JSON.parse(process.env.SLIME_CLEAN_PRECONDITIONS || 'null');
+  A.previewCreationEvidence(snapshot, target.uid, '清洗');
+  await fs.writeFile(params.outputDir + '/clean-creation-preconditions.json', JSON.stringify(snapshot, null, 2));
+  const o = await opened(page, params, { target }, { requireGroup: false });
+  const parent = A.requireFixture(params.fixtures.targets[target.parent], '清洗创建需同UID检测父报告');
+  assert.equal(parent.uid, target.uid);
+  assert.equal(A.flagOf(o.report, 'clean'), expected, '真实新建清洗没有继承检测标志');
+  assert.ok(o.report.test_result?.before && o.report.test_result?.after, '新建清洗缺少before/after容器');
+  const source = await B.readJSON(page, B.endpoints.inspection + '?mobi_id=' + o.job.id);
+  assert.equal(source.reports.length, 1); assert.equal(String(source.reports[0].mobi_id), String(o.job.id));
+  assert.equal(A.flagOf(source.reports[0]), expected);
+  const again = await B.readJSON(page, o.endpoint + '?mobi_id=' + o.job.id);
+  assert.equal(again.reports.length, 1); assert.equal(String(again.reports[0].mobi_id), String(o.job.id));
+  assert.equal(A.flagOf(again.reports[0], 'clean'), expected, '重复读取翻转清洗标志');
+  await fs.writeFile(params.outputDir + '/clean-reloaded.json', JSON.stringify(again.reports[0], null, 2));
+  return { uid: target.uid, inherited: expected, creationExecuted: true, creationSurface: 'fresh Mongo absence -> ordinary GET lazy-create', startCleaningActionExecuted: false, persistenceVerifiedByBrowser: false, reportStatus: o.report.manage_report?.status, contentVerifiedBy: expected ? 'T17 existing-projection' : 'T18 existing-projection', pdfVerified: false };
+}
+async function automaticSummary(page, params, target, conf) {
+  const o = await opened(page, params, { target }); requireNew(o.report, target);
+  assert.equal(A.code(o.report.inspection_config.auto_refresh_cleaning_ratio), true, '自动样本没有启用真实照片聚合');
+  const canonical = items => A.itemPairs(items).sort((a, b) => a.type - b.type);
+  A.assertPairs(canonical(o.group.items), canonical(target.rawItems));
+  const cells = o.report.config?.['2']?.five_line?.[2]?.classfication?.filter(cell => cell.mobi_photo_id);
+  A.requireFixture(cells?.length === 1 && String(cells[0].mobi_photo_id) === String(target.photoId) && !cells[0].calcium_deposit, '自动样本必须唯一指定照片且无额外钙沉积');
+  A.assertPairs(canonical(cells[0].marine_organism.map(item => ({ type: item.type ?? 0, ratio: item.attributes.ratio }))), canonical(target.rawItems), '自动聚合真实照片输入不符');
+  A.assertMerged(o.group, target.displayItems); // Overview intentionally retains all five merged species.
+  const slot = o.report.config['2'].assessment_info_summary?.[2]?.marine_organism;
+  assert.ok(slot?.length, '实际L3自动汇总为空');
+  const actual = A.lineSummaryItems(slot);
+  A.requireFixture(conf.expectedAutoSlot?.length === 4, '需四项独立自动slot期望');
+  await fs.writeFile(params.outputDir + '/automatic-slot.json', JSON.stringify(actual, null, 2));
+  A.assertPairs(actual, conf.expectedAutoSlot, '逐线自动汇总没有先合并再保留四项');
+  return { uid: target.uid, autoFollow: true, overviewDisplayCount: o.group.display_items.length, automaticSlotCapVerified: true, slot: actual, aiModelExecuted: false, templateCoverageCase: 'T26 automatic-overview (LINE template cap not verified)' };
 }
 async function photoCard(page, params, conf) {
   const o = await opened(page, params, conf);
@@ -206,7 +244,7 @@ async function lifecycle(page, params, conf) {
 }
 
 const implementations = {
-  async T1(page, params, conf) { const o = await checkNew(page, params, conf); requireMixed(o.target); A.assertPairs(rawMarine(o.group), [{ type: 4, ratio: .05 }, { type: 5, ratio: .10 }]); await B.assertVisibleRows(page, o, [{ label: 'Slime\\Algae', percent: 15 }]); return { uid: o.job.uid, surface: 'API + report UI', pdfVerified: false }; },
+  async T1(page, params, conf) { const o = await checkNew(page, params, conf); requireMixed(o.target); A.assertPairs(rawMarine(o.group), [{ type: 4, ratio: .05 }, { type: 5, ratio: .10 }]); await B.assertVisibleRows(page, o, [{ label: 'Slime/Algae', percent: 15 }]); return { uid: o.job.uid, surface: 'API + report UI', pdfVerified: false }; },
   async T2(page, params, conf) {
     const evidence = [];
     for (const name of [conf.targetName, conf.secondTarget || 'newAlgae']) {
@@ -215,9 +253,14 @@ const implementations = {
       const marine = rawMarine(o.group); assert.equal(marine.length, 1); assert.ok([4, 5].includes(A.code(marine[0].type)));
       evidence.push(A.code(marine[0].type)); await B.assertVisibleRows(page, o, displayRows(target), { exact: true });
     }
-    assert.deepEqual(evidence.sort(), [4, 5], '必须分别覆盖仅 Slime 与仅 Algae'); return { typesTested: evidence, surface: 'API + report UI', pdfVerified: false };
+    assert.deepEqual(evidence.sort(), [4, 5], '必须分别覆盖仅 Slime 与仅 Algae'); return { typesTested: evidence, surface: 'API + report UI', pdfVerified: false, templateChecks: 'T26 single-slime / single-algae (independent)' };
   },
-  async T3(page, params, conf) { const o = await checkNew(page, params, conf); requireMixed(o.target); assert.ok(o.group.items.length >= 6, '需合并前至少六条的手工结构化样本'); A.requireFixture(conf.expectedText, '取整需配置期望展示文本 expectedText'); assert.equal(o.group.display_value.join(' '), conf.expectedText); await B.assertVisibleRows(page, o, displayRows(o.target), { exact: true }); return { uid: o.job.uid, displayItems: o.group.display_items, text: conf.expectedText, surface: 'manual structured merge + floor only; automatic aggregation item cap and PDF not verified', autoSummaryCapVerified: false, pdfVerified: false }; },
+  async T3(page, params, conf) {
+    return runSubchecks(params, [
+      { id: 'manual-overview', run: async outputDir => { const local = { ...params, outputDir }; const o = await checkNew(page, local, conf); requireMixed(o.target); assert.ok(o.group.items.length >= 6, '需合并前至少六条的手工结构化样本'); A.requireFixture(conf.expectedText, '取整需配置期望展示文本 expectedText'); assert.equal(o.group.display_value.join(' '), conf.expectedText); await B.assertVisibleRows(page, o, displayRows(o.target), { exact: true }); return { uid: o.job.uid, displayItems: o.group.display_items, text: conf.expectedText, surface: 'manual structured merge + floor only; automatic aggregation item cap and PDF not verified', autoSummaryCapVerified: false, pdfVerified: false }; }, },
+      { id: 'automatic-slot', run: async outputDir => automaticSummary(page, { ...params, outputDir }, A.requireFixture(params.fixtures.targets[conf.autoTarget], '缺少独立自动照片聚合样本'), conf) },
+    ], page);
+  },
   async T4(page, params, conf) { const o = await checkNew(page, params, conf); A.assertPairs(o.group.items, [{ type: 5, ratio: .1 }]); A.requireFixture(Number.isInteger(conf.expectedRating), '需配置业务确认的微观 expectedRating'); assert.equal(o.group.rating, conf.expectedRating); const group = B.rowGroup(B.summaryRoot(page), o.target); await group.getByText('R' + (conf.expectedRating - 1), { exact: true }).waitFor(); return { uid: o.job.uid, rating: o.group.rating }; },
   async T5(page, params, conf) {
     A.requireFixture(conf.comparisonTargets?.length === 2 && conf.oracle, '需Slime对照、历史Algae对照及独立量化oracle');
@@ -243,17 +286,23 @@ const implementations = {
   },
   async T6(page, params, conf) { const o = await checkNew(page, params, conf); const root = await B.beginEdit(page); await B.checkDropdown(root, o.target, true); return { uid: o.job.uid, mergedOption: true }; },
   T7: (page, params, conf) => writeEdit(page, params, conf, 'insert'),
-  async T8(page, params, conf) { const o = await checkNew(page, params, conf); requireMixed(o.target); const root = await B.beginEdit(page); const group = B.rowGroup(root, o.target); const row = await B.editRow(root, o.target, 'Slime\\Algae'); assert.equal(await row.getByPlaceholder('请输入比例', { exact: true }).inputValue(), '15'); assert.equal(await group.locator('.arco-select').filter({ hasText: /^Algae$|^Slime$/ }).count(), 0); return { uid: o.job.uid, mergedRowCount: 1, percent: 15 }; },
+  async T8(page, params, conf) { const o = await checkNew(page, params, conf); requireMixed(o.target); const root = await B.beginEdit(page); const group = B.rowGroup(root, o.target); const row = await B.editRow(root, o.target, 'Slime/Algae'); assert.equal(await row.getByPlaceholder('请输入比例', { exact: true }).inputValue(), '15'); assert.equal(await group.locator('.arco-select').filter({ hasText: /^Algae$|^Slime$/ }).count(), 0); return { uid: o.job.uid, mergedRowCount: 1, percent: 15 }; },
   T9: (page, params, conf) => writeEdit(page, params, conf, 'unchanged'),
   T10: (page, params, conf) => writeEdit(page, params, conf, 'merged'),
   T11: (page, params, conf) => writeEdit(page, params, conf, 'other'),
-  async T12(page, params, conf) { const o = await historical(page, params, conf); A.assertPairs(rawMarine(o.group), [{ type: 4, ratio: .05 }, { type: 5, ratio: .1 }]); await B.assertVisibleRows(page, o, [{ label: 'Slime', percent: 5 }, { label: 'Algae', percent: 10 }]); assert.equal(await B.rowGroup(B.summaryRoot(page), o.target).getByText('Slime\\Algae', { exact: true }).count(), 0); return { uid: o.job.uid, surface: 'API + report UI', pdfVerified: false }; },
+  async T12(page, params, conf) { const o = await historical(page, params, conf); A.assertPairs(rawMarine(o.group), [{ type: 4, ratio: .05 }, { type: 5, ratio: .1 }]); await B.assertVisibleRows(page, o, [{ label: 'Slime', percent: 5 }, { label: 'Algae', percent: 10 }]); assert.equal(await B.rowGroup(B.summaryRoot(page), o.target).getByText('Slime/Algae', { exact: true }).count(), 0); return { uid: o.job.uid, surface: 'API + report UI', pdfVerified: false }; },
   async T13(page, params, conf) { const o = await historical(page, params, conf); A.requireFixture(Number.isInteger(conf.baselineRating), '需部署前独立记录 baselineRating，不能把当前结果当基线'); assert.equal(o.group.rating, conf.baselineRating); return { uid: o.job.uid, baselineRating: conf.baselineRating }; },
   async T14(page, params, conf) { const o = await historical(page, params, conf); const root = await B.beginEdit(page); await B.checkDropdown(root, o.target, false); return { uid: o.job.uid, separateOptions: true }; },
   T15: (page, params, conf) => writeEdit(page, params, conf, 'historical'),
   async T16(page, params, conf) { const o = await historical(page, params, conf); for (const g of o.report.test_result.cleaning_ratio) assert.ok(!g.display_value?.length && !g.display_items?.length); return { uid: o.job.uid, surface: 'CLOUD API; CLIENT_APP separately T22' }; },
-  T17: (page, params, conf) => inherited(page, params, conf, true),
-  T18: (page, params, conf) => inherited(page, params, conf, false),
+  async T17(page, params, conf) { return runSubchecks(params, [
+    { id: 'lazy-creation', run: async outputDir => createdClean(page, { ...params, outputDir }, A.requireFixture(params.fixtures.targets[conf.creationTarget], '缺少新清洗创建样本'), true) },
+    { id: 'existing-projection', run: outputDir => inherited(page, { ...params, outputDir }, conf, true) },
+  ], page); },
+  async T18(page, params, conf) { return runSubchecks(params, [
+    { id: 'lazy-creation', run: async outputDir => createdClean(page, { ...params, outputDir }, A.requireFixture(params.fixtures.targets[conf.creationTarget], '缺少历史清洗创建样本'), false) },
+    { id: 'existing-projection', run: outputDir => inherited(page, { ...params, outputDir }, conf, false) },
+  ], page); },
   async T19(page, params, conf) {
     const evidence = [];
     const creationSnapshot = conf.verifyCreation ? JSON.parse(process.env.SLIME_PREVIEW_PRECONDITIONS || 'null') : undefined;
@@ -318,7 +367,17 @@ const implementations = {
     return { uid: o.job.uid, rows: actual };
   },
   async T25(page, params, conf) { const o = await historical(page, params, conf); A.requireFixture(/^[a-f0-9]{64}$/i.test(conf.baselineSha256 || ''), '需部署前旧 PDF 的 SHA256 基线'); const url = A.requireFixture(o.report.pdf_download_url, '样本缺已发布 PDF 链接'); const body = await fetchArtifact(page, url); assert.equal(body.subarray(0, 5).toString(), '%PDF-'); const sha256 = crypto.createHash('sha256').update(body).digest('hex'); assert.equal(sha256, conf.baselineSha256.toLowerCase(), '旧 PDF 内容发生变化'); await fs.writeFile(params.outputDir + '/published.pdf', body); return { uid: o.job.uid, sha256, baselineMatch: true }; },
-  async T26(page, params, conf) { const evidence = []; for (const name of [conf.targetName, conf.secondTarget || 'historical']) { const target = A.requireFixture(params.fixtures.targets?.[name], '缺少新旧 PDF 样本'); const o = await opened(page, params, { target }); const text = await B.previewText(page, o, params.outputDir); A.requireFixture(target.expectedPdfText?.length, 'PDF 需配置 expectedPdfText 独立期望片段'); for (const value of target.expectedPdfText) assert.ok(text.includes(value), 'PDF 缺少期望结论：' + value); if (A.flagOf(o.report)) { assert.match(text, /slime\\algae/i); assert.doesNotMatch(text.replace(/slime\\algae/gi, ''), /\b(?:slime|algae)\b/i); } else { assert.doesNotMatch(text, /slime\\algae/i); assert.match(text, /slime/i); assert.match(text, /algae/i); } evidence.push({ uid: o.job.uid, flag: A.flagOf(o.report), surface: 'real NTS template iframe; not persisted PDF generation' }); } assert.deepEqual(evidence.map(x => x.flag).sort(), [false, true]); return evidence; },
+  async T26(page, params, conf) {
+    A.requireFixture(conf.templateTargets?.length >= 5, '需独立新旧/单Slime/单Algae/历史文本模板目标');
+    return runSubchecks(params, conf.templateTargets.map(spec => ({ id: spec.id, run: async outputDir => {
+      const target = A.requireFixture(params.fixtures.targets[spec.target], '缺少模板样本');
+      const o = await opened(page, { ...params, outputDir }, { target });
+      if (spec.automaticOverview) assert.equal(A.code(o.report.inspection_config.auto_refresh_cleaning_ratio), true, '模板样本不是真实自动Overview');
+      const text = await B.previewText(page, o, outputDir);
+      A.assertTemplateText(text, target, A.flagOf(o.report));
+      return { uid: target.uid, partId: target.partId, flag: A.flagOf(o.report), surface: spec.automaticOverview ? 'real NTS automatic Overview Location row (not LINE summary)' : 'real NTS iframe', ...(spec.automaticOverview ? { automaticOverviewVerified: true, automaticLineCapVerified: false } : {}), text, persistedPdfGenerated: false };
+    } })), page);
+  },
   async T27(page, params, conf) {
     A.assertWriteTarget(params.baseURL, params.allowWrites);
     const reports = [];
@@ -340,7 +399,7 @@ const implementations = {
     return { uid: o.job.uid, reportDisplay: o.group.display_items, employeeAppRawRows: rows, surface: 'published report merge versus independent legacy employee App IDs', mysqlVerified: false, publicationExecuted: false };
   },
   async T29(page, params = {}, conf = {}) { return verifyExternalEvidence(params, conf); },
-  async T30(page, params, conf) { const o = await opened(page, params, conf); const group = A.assertHistorical(o.report, o.target); assert.equal(group.items?.length || 0, 0, '样本不是纯文本'); A.requireFixture(conf.baselineValue?.length, '需部署前历史原文 baselineValue'); assert.deepEqual(group.value, conf.baselineValue); for (const text of conf.baselineValue) await page.getByText(text, { exact: true }).first().waitFor(); return { uid: o.job.uid, value: group.value, surface: 'API + report UI', pdfVerified: false }; },
+  async T30(page, params, conf) { const o = await opened(page, params, conf); const group = A.assertHistorical(o.report, o.target); assert.equal(group.items?.length || 0, 0, '样本不是纯文本'); A.requireFixture(conf.baselineValue?.length, '需部署前历史原文 baselineValue'); assert.deepEqual(group.value, conf.baselineValue); for (const text of conf.baselineValue) await page.getByText(text, { exact: true }).first().waitFor(); return { uid: o.job.uid, value: group.value, surface: 'API + report UI', pdfVerified: false, templateCoverageCase: 'T26 historical-text' }; },
 };
 const cases = titles.map((title, index) => ({ id: 'T' + (index + 1), title, writes: writeCases.has('T' + (index + 1)), run: implementations['T' + (index + 1)] }));
 module.exports = { cases, configFor, defaults, zipEntries, verifyExternalEvidence, photoHoverRows };

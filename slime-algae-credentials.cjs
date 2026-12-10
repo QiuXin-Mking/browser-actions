@@ -6,6 +6,7 @@ function applyCredentials(value, env = process.env) {
   for (const key of ['username', 'password', 'clientToken']) assert.ok(typeof value[key] === 'string' && value[key], '缺少内存登录字段');
   if (value.secondaryToken) { assert.equal(typeof value.secondaryToken, 'string'); env.SLIME_SECONDARY_CLOUD_TOKEN = value.secondaryToken; }
   if (value.previewPreconditions) env.SLIME_PREVIEW_PRECONDITIONS = JSON.stringify(value.previewPreconditions);
+  if (value.cleanPreconditions) env.SLIME_CLEAN_PRECONDITIONS = JSON.stringify(value.cleanPreconditions);
   env.LOGIN_USER = value.username; env.LOGIN_PASSWORD = value.password;
   env.SLIME_CLIENT_APP_TOKEN = value.clientToken; env.BASE_URL = 'http://192.168.2.102';
 }

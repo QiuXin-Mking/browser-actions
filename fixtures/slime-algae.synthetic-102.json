@@ -37,8 +37,9 @@
       },
       "pdfSelector": "[data-page-wrapper]:has(h1):has-text(\"OPERATIONSUMMARY\") >> nth=1",
       "expectedPdfText": [
-        "15% Slime\\Algae"
-      ]
+        "15% Slime/Algae"
+      ],
+      "pdfPartLabel": "Port Side"
     },
     "historical": {
       "uid": "QX32",
@@ -65,7 +66,8 @@
       "expectedPdfText": [
         "5% Slime",
         "10% Algae"
-      ]
+      ],
+      "pdfPartLabel": "Port Side"
     },
     "newAlgae": {
       "uid": "QX33",
@@ -88,7 +90,12 @@
         "1": "Tubeworms",
         "2": "Seagrass",
         "6": "Barnacles"
-      }
+      },
+      "pdfSelector": "[data-page-wrapper]:has(h1):has-text(\"OPERATIONSUMMARY\") >> nth=1",
+      "pdfPartLabel": "Port Side",
+      "expectedPdfText": [
+        "10% Slime/Algae"
+      ]
     },
     "newSlime": {
       "uid": "QX33",
@@ -111,7 +118,12 @@
         "1": "Tubeworms",
         "2": "Seagrass",
         "6": "Barnacles"
-      }
+      },
+      "pdfSelector": "[data-page-wrapper]:has(h1):has-text(\"OPERATIONSUMMARY\") >> nth=1",
+      "pdfPartLabel": "Starboard Side",
+      "expectedPdfText": [
+        "10% Slime/Algae"
+      ]
     },
     "newCrowded": {
       "uid": "QX34",
@@ -183,7 +195,12 @@
         "1": "Tubeworms",
         "2": "Seagrass",
         "6": "Barnacles"
-      }
+      },
+      "pdfSelector": "[data-page-wrapper]:has(div > span:text-is(\"1.3\") + span:text-is(\"Fouling overview\"))",
+      "pdfVerbatim": true,
+      "expectedPdfText": [
+        "Port Side was observed with 5% slime and 10% algae."
+      ]
     },
     "newEdit": {
       "uid": "QX36",
@@ -381,7 +398,7 @@
       },
       "pdfSelector": "[data-page-wrapper]:has(h1):has-text(\"OPERATIONSUMMARY\") >> nth=1",
       "expectedPdfText": [
-        "15% Slime\\Algae"
+        "15% Slime/Algae"
       ],
       "photoId": 9009031,
       "photoTab": "左侧板",
@@ -439,7 +456,7 @@
         "Port Side was observed with 5% slime and 10% algae."
       ],
       "displayValue": [
-        "Port Side was observed with 15% slime\\algae."
+        "Port Side was observed with 15% slime/algae."
       ],
       "expectedMerge": true
     },
@@ -465,7 +482,7 @@
         "Port Side was observed with 5% slime and 10% algae."
       ],
       "displayValue": [
-        "Port Side was observed with 15% slime\\algae."
+        "Port Side was observed with 15% slime/algae."
       ],
       "expectedMerge": false
     },
@@ -599,11 +616,172 @@
         }
       ],
       "expectedMerge": true
+    },
+    "newAutoCrowded": {
+      "uid": "QX47",
+      "partId": "2",
+      "partLabel": "Port Side",
+      "photoId": 9009047,
+      "rawItems": [
+        {
+          "type": 4,
+          "ratio": 0.0551
+        },
+        {
+          "type": 5,
+          "ratio": 0.1009
+        },
+        {
+          "type": 6,
+          "ratio": 0.02
+        },
+        {
+          "type": 0,
+          "ratio": 0.03
+        },
+        {
+          "type": 1,
+          "ratio": 0.04
+        },
+        {
+          "type": 2,
+          "ratio": 0.05
+        }
+      ],
+      "displayItems": [
+        {
+          "type": 0,
+          "ratio": 0.03
+        },
+        {
+          "type": 1,
+          "ratio": 0.04
+        },
+        {
+          "type": 2,
+          "ratio": 0.05
+        },
+        {
+          "type": 4,
+          "ratio": 0.15
+        },
+        {
+          "type": 6,
+          "ratio": 0.02
+        }
+      ],
+      "names": {
+        "0": "Mussels",
+        "1": "Tubeworms",
+        "2": "Seagrass",
+        "6": "Barnacles"
+      }
+    },
+    "autoCrowdedTemplate": {
+      "uid": "QX47",
+      "partId": "2",
+      "partLabel": "Port Side",
+      "photoId": 9009047,
+      "rawItems": [
+        {
+          "type": 4,
+          "ratio": 0.0551
+        },
+        {
+          "type": 5,
+          "ratio": 0.1009
+        },
+        {
+          "type": 6,
+          "ratio": 0.02
+        },
+        {
+          "type": 0,
+          "ratio": 0.03
+        },
+        {
+          "type": 1,
+          "ratio": 0.04
+        },
+        {
+          "type": 2,
+          "ratio": 0.05
+        }
+      ],
+      "displayItems": [
+        {
+          "type": 0,
+          "ratio": 0.03
+        },
+        {
+          "type": 1,
+          "ratio": 0.04
+        },
+        {
+          "type": 2,
+          "ratio": 0.05
+        },
+        {
+          "type": 4,
+          "ratio": 0.15
+        },
+        {
+          "type": 6,
+          "ratio": 0.02
+        }
+      ],
+      "names": {
+        "0": "Mussels",
+        "1": "Tubeworms",
+        "2": "Seagrass",
+        "6": "Barnacles"
+      },
+      "pdfSelector": "[data-page-wrapper]:has(h1):has-text(\"OPERATIONSUMMARY\") >> nth=1",
+      "pdfPartLabel": "Port Side",
+      "expectedPdfText": [
+        "15% Slime/Algae",
+        "5% Seagrass",
+        "4% Tubeworms",
+        "3% Mussels",
+        "2% Barnacles"
+      ],
+      "expectedPdfItemCount": 5
+    },
+    "newCleanCreation": {
+      "uid": "QX43",
+      "kind": "clean",
+      "partId": "5",
+      "parent": "quantAlgae"
+    },
+    "historicalCleanCreation": {
+      "uid": "QX46",
+      "kind": "clean",
+      "partId": "5",
+      "parent": "quantHistorical"
     }
   },
   "cases": {
     "T3": {
-      "expectedText": "Port Side was observed with 15% slime\\algae, 5% seagrass, 4% tubeworms, 2% barnacles and 3% mussels."
+      "expectedText": "Port Side was observed with 15% slime/algae, 5% seagrass, 4% tubeworms, 2% barnacles and 3% mussels.",
+      "autoTarget": "newAutoCrowded",
+      "expectedAutoSlot": [
+        {
+          "type": 4,
+          "ratio": 0.156
+        },
+        {
+          "type": 2,
+          "ratio": 0.05
+        },
+        {
+          "type": 1,
+          "ratio": 0.04
+        },
+        {
+          "type": 0,
+          "ratio": 0.03
+        }
+      ]
     },
     "T4": {
       "expectedRating": 2
@@ -643,7 +821,7 @@
       ],
       "afterRows": [
         {
-          "label": "Slime\\Algae",
+          "label": "Slime/Algae",
           "percent": 15
         },
         {
@@ -723,12 +901,49 @@
           "percent": 10
         }
       ]
+    },
+    "T17": {
+      "creationTarget": "newCleanCreation"
+    },
+    "T18": {
+      "creationTarget": "historicalCleanCreation"
+    },
+    "T26": {
+      "templateTargets": [
+        {
+          "id": "new-mixed",
+          "target": "newMixed"
+        },
+        {
+          "id": "historical-mixed",
+          "target": "historical"
+        },
+        {
+          "id": "single-slime",
+          "target": "newSlime"
+        },
+        {
+          "id": "single-algae",
+          "target": "newAlgae"
+        },
+        {
+          "id": "historical-text",
+          "target": "historicalText"
+        },
+        {
+          "id": "automatic-overview",
+          "target": "autoCrowdedTemplate",
+          "automaticOverview": true
+        }
+      ]
     }
   },
   "notes": [
     "固定102合成样本；执行前用工作区tool/slime_algae_playwright_fixtures.py --apply --reset-targets --with-photos准备。",
     "全量用例按T编号顺序；此配置T20复用T15修改后的历史样本，单独执行须先执行T15或覆盖target原始期望。",
-    "T3仅验证手工明细合并/取整，自动聚合四条上限未验证；T13和T30基线是显式合成种子，不是部署前真实历史证据。",
-    "QX41..46由tool/slime_algae_unblock_fixtures.py独立准备；使用真实已有客户401与AM396账号，不改权限；41/42只是合成已发布输入，27另验证真实发布生命周期。"
+    "QX41..46由tool/slime_algae_unblock_fixtures.py独立准备；使用真实已有客户401与AM396账号，不改权限；41/42只是合成已发布输入，27另验证真实发布生命周期。",
+    "扩展回放前再运行tool/slime_algae_expansion_fixtures.py --apply --reset-targets：仅初始化QX47自动原始输入，并删除QX43/46自有clean文档验证真实懒创建，不执行开始清洗。",
+    "展示严格Slime/Algae正斜杠；2026-12-10前旧部署会真实失败，不接受旧反斜杠。",
+    "T3 manual-overview不裁剪；独立automatic-slot检查真实照片自动聚合的逐线四项上限，NTS自动Overview五项另在T26 automatic-overview记录，LINE四项模板未验证。"
   ]
 }

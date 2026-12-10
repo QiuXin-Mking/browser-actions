@@ -4,7 +4,7 @@
 
 ## 执行
 
-本轮现成样本可使用[102 合成配置](../fixtures/slime-algae.synthetic-102.json)，准备方法见工作区的[基础样本工具](../../tool/slime_algae_playwright_fixtures.md)与[客户/量化/生命周期扩展](../../tool/slime_algae_unblock_fixtures.md)。使用该配置时按 T 编号全量顺序执行，复跑写场景前先重置本套样本；合成输入和部分覆盖边界已写在配置说明中。
+本轮现成样本可使用[102 合成配置](../fixtures/slime-algae.synthetic-102.json)，准备方法见工作区的[基础样本工具](../../tool/slime_algae_playwright_fixtures.md)、[客户/量化/生命周期扩展](../../tool/slime_algae_unblock_fixtures.md)与[自动汇总/清洗创建扩展](../../tool/slime_algae_expansion_fixtures.md)。使用该配置时按 T 编号全量顺序执行，复跑写场景前先重置本套样本；合成输入和部分覆盖边界已写在配置说明中。
 
 依赖与浏览器沿用原仓库 WSL/Linux 环境（Node 20+、`npm ci`、Playwright Chromium；录像还需 ffmpeg/ffprobe）。在 WSL 终端进入 `browser-actions`：
 
@@ -18,7 +18,7 @@ npm run test:slime-algae -- --fixtures fixtures/slime-algae.local.json
 # 先执行只读子集；默认 headless，默认录制本次唯一总视频。
 npm run test:slime-algae -- --cases T1,T2,T3,T4,T6,T8,T12,T13,T14,T16,T30
 # 保存、重建和打包使用独立的 102 测试 UID。显式开启写入；不自动重试。
-npm run test:slime-algae -- --cases T7,T9,T10,T11,T15,T19,T20,T23,T27 --allow-writes
+npm run test:slime-algae -- --cases T7,T9,T10,T11,T15,T17,T18,T19,T20,T23,T27 --allow-writes
 # 无需录像时可用 --no-video；可用 --headed 观察过程。
 ```
 
@@ -51,9 +51,10 @@ npm run test:slime-algae -- --cases T7,T9,T10,T11,T15,T19,T20,T23,T27 --allow-wr
 
 - `partId` / `subId` 精确定位接口结论；`partLabel` 是表格内完整部位名，避免用全页文字误认其他部位。原始/展示比例单位均为 0～1。
 - `rawItems` 声明样本前置；`displayItems`、`expectedRating`、`expectedText` 是独立期望，不能从当前被测响应自动复制成期望。
-- T2 需要 Slime-only / Algae-only 两个目标。T3 原始至少六条，包含 4/5，合并之后仍超过四条；逐项核对完整手工结构化投影、独立预期文案及表格向下取整。人工结构化项目及其展示文本不按自动汇总的四条规则裁剪，`displayItems` 应保留合并后全部项目；结果明确 `autoSummaryCapVerified: false`，本样本不证明按照片自动聚合及 PDF 的四条裁剪。
+- T2 需要 Slime-only / Algae-only 两个目标；其实际NTS模板由T26独立的 `single-slime` / `single-algae` 子检查逐部位验证，不因T2 UI失败而跳过。
+- T3 分开记录 `manual-overview` 与 `automatic-slot`。手工QX34与自动Overview均保留全部合并项目，不把照片摘要的四条上限强加到Overview。QX47启用真实auto-follow、存储结论为空，只有6种受控原始照片输入；独立断言逐线L3先合并4/5，再保留4项（API合并原比例`.0551+.1009=.156`、Seagrass `.05`、Tubeworms `.04`、Mussels `.03`；模板显示15%/5%/4%/3%），不是把当前响应复制为预期。T26另独立核对实际NTS自动Overview五项与显示取整；现样本未找到LINE四项摘要的NTS可见消费面，不能对逐照片原始明细格强加四项。不执行AI识别模型。
 - 写场景用独立 UID：`newInsert`（空结论）、`newEdit`、`newOtherEdit`、`historicalEdit`、`historicalRebuild`。T7/T10/T11/T15 写前必须填 `afterItems`；T7/T10 还需 `expectedRating`。写后重新 GET，核对实际 payload 与回读数据。本套件保留写后的测试数据，不做自动数据库回滚。
-- 清洗/预览目标填写 `kind: "clean" / "preview"`；清洗还可填 `phase: "before" / "after"`。`parent` 指向同 UID 检测目标，比较继承标志。清洗需提前创建，本套件不自动开始清洗。T19 可配置 `insertPhoto: true`，GET 走真实预检懒创建，随后仅向该测试报告插入指定照片，核对预检专用 text-only 原文/投影；预览并非结构化 items 协议。公开配置开启 `verifyCreation`：安全桥启动时窄查9041/42的QX/test命名空间和Mongo不存在状态，经stdin传递新鲜快照，T19保存证据再调用真实GET创建；已有预检时须重置本组，否则BLOCKED。浏览器本身不直连Mongo。
+- 清洗/预览目标填写 `kind: "clean" / "preview"`；清洗还可填 `phase: "before" / "after"`。`parent` 指向同 UID 检测目标，比较继承标志。T17/T18新增QX43/46清洗Mongo不存在快照→正常GET懒创建并继承→重复读取不翻转；旧QX31/32的内容检查作为另一子项保留。新工具仅移除43/46自有clean文档，安全桥窄查未取消、未删除的QX/test源作业及absence；这不是“开始清洗”操作，也不改清洗状态以造通过。T19 可配置 `insertPhoto: true`，GET 走真实预检懒创建，随后仅向该测试报告插入指定照片，核对预检专用 text-only 原文/投影；预览并非结构化 items 协议。公开配置开启 `verifyCreation`：安全桥启动时窄查9041/42的QX/test命名空间和Mongo不存在状态，经stdin传递新鲜快照，T19保存证据再调用真实GET创建；已有预检时须重置本组，否则BLOCKED。浏览器本身不直连Mongo。
 - T5 配置三路同参数目标（新 Algae、新 Slime、历史 Algae）与独立 explicit-tier 量化模型预期，且新旧整数结果必须不同。运行时核对唯一照片、原始物种/比例、无钙沉积额外输入和选定部位；不从当前报告节油输出生成预期。
 - T27 仅允许 QX45/46，逐次写前实时核对 `is_published_client_app=false`，只允许发布、指定 L3 驳回与审核；验证新旧标志不变。当前用户完成真实发布/驳回/未审发布拒绝/复审/重发/撤回/再发，既有另一角色只做无权限读取，不代表完整角色矩阵或真实通知外发。
 - PDF 模板检查另需 `pdfSelector`（真实 NTS iframe 中唯一的部位结论区域 CSS）和 `expectedPdfText` 片段；不能全页排除 Slime/Algae，因为保留的页底图例仍可能包含旧标签。
@@ -68,8 +69,8 @@ npm run test:slime-algae -- --cases T7,T9,T10,T11,T15,T19,T20,T23,T27 --allow-wr
 | 用例 | 自动检查 | 仍需的样本 / 范围限制 |
 | --- | --- | --- |
 | T1 | 原始 5%+10%、展示 type4=15%、表格唯一行 | PDF 另由 T26 检查 |
-| T2 | 仅 Slime、仅 Algae 两个样本的 API 与表格 | PDF 另补两种样本 |
-| T3 | 至少六条原始项、合并求和、完整手工结构化展示、精确文案与表格整数比例 | 部分覆盖；`autoSummaryCapVerified: false`，自动照片聚合与PDF四条上限另补专用样本 |
+| T2 | 仅Slime、仅Algae的API与表格 | 两种实际NTS Location行由T26独立子结果记录；不生成持久PDF |
+| T3 | 独立手工Overview；QX47真实自动Overview全量项目与逐线L3先合并再截4项 | 自动NTS Overview五项由T26独立记录；LINE四项模板未验证，AI输入合成 |
 | T4 | 原始仅 type5=10%、响应评级、表格 R 等级 | 必须独立指定微观评级预期；synthetic 不证明 AI 模型输出 |
 | T5 | 新 Algae/Slime 与历史 Algae 三路真实 API，唯一受控照片及独立模型 tier8→4% / tier7→5% 对照 | 合成 AI 输入，不执行识别模型；量化模型参数/系数版本固定于 fixture |
 | T6 | 真实编辑下拉只含合并项、无独立 4/5 名字 | 新报告结构化表格 |
@@ -83,8 +84,8 @@ npm run test:slime-algae -- --cases T7,T9,T10,T11,T15,T19,T20,T23,T27 --allow-wr
 | T14 | 历史编辑下拉两个选项 | 历史结构化表格 |
 | T15 | 历史 Algae 改比例、实际 payload 与回读仍type5 | 独立写样本；不覆盖其他照片图标入口 |
 | T16 | CLOUD 返回历史flag及无非空display字段 | protobuf省略或空数组均合法；CLIENT_APP由T22检查 |
-| T17 | 已有新清洗与同UID检测flag一致、合并投影 | 不执行“开始清洗”创建动作，不验清洗 PDF |
-| T18 | 已有历史清洗与检测flag一致、原始数据 | 不执行创建动作/清洗 PDF；评级另需基线 |
+| T17 | 新清洗absence→真实GET懒创建/继承/重复读；既有新清洗合并投影另独立记录 | 不执行“开始清洗”动作、不验清洗PDF；Mongo前置独立采集，浏览器不直连DB |
+| T18 | 历史清洗absence→真实GET懒创建/继承false/重复读；既有原数据另记录 | 不执行“开始清洗”动作/清洗PDF；评级另需基线 |
 | T19 | 安全桥只读证实新旧预检不存在→正常GET创建并继承、指定照片插入、原始4/5文本与合并 display_value | text-only 协议；Mongo前置由独立窄查而非浏览器采集，不验 PDF |
 | T20 | 真实历史重建GET后再次读取，flag与历史投影保持 | 独立102重建样本 |
 | T21 | 真正客户 `/api/client-app/v1/inspection_report` 新报告投影 | 独立客户令牌、已发布样本；不代表原生App/H5 UI |
@@ -92,13 +93,15 @@ npm run test:slime-algae -- --cases T7,T9,T10,T11,T15,T19,T20,T23,T27 --allow-wr
 | T23 | 新旧照片单张下载、部位打包 ZIP 内同照片合并文件名 | 双样本、下载权限；写开关允许创建打包任务 |
 | T24 | 照片卡片悬停原 Slime/Algae，逐行绑定各自比例 | 独立 `expectedHoverRows: [{"label":"Slime","percent":5},{"label":"Algae","percent":10}]`；图片有评级角标 |
 | T25 | 下载旧PDF、验证PDF头及部署前SHA256 | 必须有可信旧文件基线；字节相同证明旧文件未变 |
-| T26 | 真实NTS新旧模板iframe重新渲染并断言部位结论 | 模板渲染，不执行落盘PDF生成；需pdfSelector |
+| T26 | 六路独立NTS：新/旧混合、单Slime、单Algae、历史纯文本原句、自动Overview五项 | 模板渲染，不执行落盘PDF；Location逐部位定位，历史原句取textContent |
 | T27 | 新旧隔离报告真实发布、L3驳回、未审发布拒绝、复审、重发、撤回再发；另一角色读取被拒绝 | 逐次核对客户发布门禁关闭；未验证完整角色矩阵、外发通知、持久 PDF |
 | T28 | 合成已发布新报告合并投影，对照员工App原独立 Slime/Algae 的3/4编号、名字和5%/10% | 独立 SQL 输入；不直接查MySQL，不代表完整AC4 |
 | T29 | 可选部署前后外部证据比较；缺证据BLOCKED | 真实数据库/AI采集不是浏览器能力，格式见下节 |
-| T30 | 历史纯文本 API 与页面逐字核对，不生成投影 | 需部署前 `baselineValue`；PDF另补文本目标 |
+| T30 | 历史纯文本API与页面逐字核对、不生成投影 | 合成独立原文非部署前基线；实际NTS原句由T26 historical-text独立子结果记录 |
 
 T25/T29 的原 feature 部署前基线本轮经用户确认不存在，保持 `BLOCKED`；不把本轮部署后快照倒填为部署前。
+
+2026-12-10展示契约为**正斜杠** `Slime/Algae` / `slime/algae`，旧反斜杠明确失败；照片文件名仍用连字符 `Slime-Algae`。旧部署没有同步时如实FAIL，不兼容两种标签。
 
 ## T29 外部证据
 
@@ -118,7 +121,21 @@ T25/T29 的原 feature 部署前基线本轮经用户确认不存在，保持 `B
 
 表内容须全量按稳定主键排序、使用同一规范化编码计算指纹；DDL使用同一导出方式。脚本检查环境、先后时间、两表结构/存量指纹及 AI 原始标签一致。通过时明确记录为**外部采集证据校验**，不称浏览器直接验证数据库。
 
+## 独立子结果
+
+2026-12-10新增子检查的102结果由本轮真实回放产生；本地单元/DOM回归不能代替远端通过证据。
+
+T3、T17、T18、T26均保存 `subchecks.json` 数组，每项含 `id`、`status`、`assertions` 或 `error`；同目录 `<子ID>/result.json`、截图和正文。前项失败仍执行后项，任一FAIL令父用例FAIL，只有缺前置时为BLOCKED。原30编号与总计不增加。
+
+- T3：`manual-overview`、`automatic-slot`。自动项另有 `automatic-slot.json` 与真实报告响应。
+- T17/T18：`lazy-creation`、`existing-projection`。创建项保存 `clean-creation-preconditions.json`、首次 `report.json` 与 `clean-reloaded.json`。
+- T26：`new-mixed`、`historical-mixed`、`single-slime`、`single-algae`、`historical-text`、`automatic-overview`。各项保存模板正文、上下文截图与精确区域 `pdf-region.png`；另保存去除令牌的 `template-source.json`（仅origin/pathname/mobi_id），并强制实际iframe主机为102。自动Overview独立核对五项及整数15%，明确 `automaticLineCapVerified:false`；不把逐照片原始格子误当LINE摘要。
+
+父用例出错时其 `assertions` 可能没有返回，应直接读取 `subchecks.json`；未记录项只能标NOT_RUN。通过数仍只计算30个父用例，不能把子结果另凑PASS。
+
 ## 结果与脚本自检
+
+[2026-12-10扩展回放结果](./slime-algae-102-expanded-2026-12-10.md)：单次完整30条28 PASS、0 FAIL、2 BLOCKED，12项独立子检查全部通过；主工作区结果文档已同步。
 
 [2026-12-09完整102回放摘要](./slime-algae-102-results.md)随脚本入库：28 PASS、0 FAIL、2项部署前基线缺口；原始录像与附件保留在本机忽略目录。
 
