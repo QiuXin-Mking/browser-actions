@@ -123,6 +123,15 @@ npm run test:slime-algae -- --fixtures fixtures/slime-algae.local.json --cases T
 
 当前录像策略及实测记录见[单视频验收](./docs/single-video-acceptance.md)。
 
+报告交互使用本地HTTP地址打开。文件预览器中的UNC/file链接可能无法播放视频或跳转附件。在WSL中运行：
+
+```bash
+npm run serve-report -- --run test-results/slime-algae-2026-12-10T03-30-06-438Z --port 9325
+# --port 0 可由系统分配空闲端口；复制终端打印的 REPORT_URL。
+```
+
+服务在前台运行，仅绑定`127.0.0.1`，停止时按Ctrl+C。不登录、不重跑测试、不改报告文件；仅开放指定的单份`test-results`报告目录，没有目录列表。HTML、视频、截图和JSON使用原相对链接；视频GET支持单字节范围请求以播放和章节seek，HEAD仅返回完整文件元数据。路径穿越和越出报告根的符号链接均拒绝。入口见[serve-report.cjs](./serve-report.cjs)。
+
 每次运行建立独立的 `test-results/<时间戳>/`：
 
 - `run.webm`：**本次执行唯一的总视频**，按账户与场景顺序无损合并。

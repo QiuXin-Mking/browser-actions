@@ -11,7 +11,8 @@
     "start": "node run.cjs",
     "check": "node scripts/check.cjs",
     "test": "node --test test/*.test.cjs",
-    "test:slime-algae": "node slime-algae.cjs"
+    "test:slime-algae": "node slime-algae.cjs",
+    "serve-report": "node serve-report.cjs"
   },
   "devDependencies": {
     "playwright": "1.65.2"
