@@ -91,7 +91,7 @@ npm run test:slime-algae -- --cases T7,T9,T10,T11,T15,T17,T18,T19,T20,T23,T27 --
 | T21 | 真正客户 `/api/client-app/v1/inspection_report` 新报告投影 | 独立客户令牌、已发布样本；不代表原生App/H5 UI |
 | T22 | 同客户入口历史原4/5，无投影 | 同上 |
 | T23 | 新旧照片单张下载、部位打包 ZIP 内同照片合并文件名 | 双样本、下载权限；写开关允许创建打包任务 |
-| T24 | 照片卡片悬停原 Slime/Algae，逐行绑定各自比例 | 独立 `expectedHoverRows: [{"label":"Slime","percent":5},{"label":"Algae","percent":10}]`；图片有评级角标 |
+| T24 | 照片卡片悬停合并 Slime/Algae，绑定合计比例（含历史报告） | 独立 `expectedHoverRows: [{"label":"Slime/Algae","percent":15}]`；图片有评级角标 |
 | T25 | 下载旧PDF、验证PDF头及部署前SHA256 | 必须有可信旧文件基线；字节相同证明旧文件未变 |
 | T26 | 六路独立NTS：新/旧混合、单Slime、单Algae、历史纯文本原句、自动Overview五项 | 模板渲染，不执行落盘PDF；Location逐部位定位，历史原句取textContent |
 | T27 | 新旧隔离报告真实发布、L3驳回、未审发布拒绝、复审、重发、撤回再发；另一角色读取被拒绝 | 逐次核对客户发布门禁关闭；未验证完整角色矩阵、外发通知、持久 PDF |

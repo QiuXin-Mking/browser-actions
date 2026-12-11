@@ -854,12 +854,8 @@
     "T24": {
       "expectedHoverRows": [
         {
-          "label": "Slime",
-          "percent": 5
-        },
-        {
-          "label": "Algae",
-          "percent": 10
+          "label": "Slime/Algae",
+          "percent": 15
         }
       ]
     },
