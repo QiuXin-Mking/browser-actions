@@ -11,6 +11,7 @@
     "start": "node run.cjs",
     "check": "node scripts/check.cjs",
     "test": "node --test test/*.test.cjs",
+    "demo:publish": "xvfb-run -a -s '-screen 0 2560x1024x24' node scripts/demo-publish.cjs",
     "test:slime-algae": "node slime-algae.cjs",
     "serve-report": "node serve-report.cjs"
   },

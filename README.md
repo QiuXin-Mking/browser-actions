@@ -2,6 +2,10 @@
 
 把重复的浏览器验收拆成可复用的**元步骤**，再按业务目标组合成**动作集合**。Playwright 执行操作、核对结果，并录制本次执行过程。
 
+写完用例先查[能力目录](./CATALOG.md)，按业务目标复用步骤、断言和录制工具。已有扁平路径和单账号 CLI 保持兼容。双角色发布同步通过[独立组合函数](./action-sets/publish-sync.cjs)调用，避免单账号批次误触发写操作。
+
+在 WSL/Linux 安装好 Playwright Chromium、Xvfb、xauth、FFmpeg（含 x11grab、drawtext、libx264）、文泉驿正黑和 DejaVu 字体后，运行 `npm run demo:publish`。它在随机回环端口启动内存样本，用两个真实 Chromium 窗口演示保存、审核、发布和清洗端刷新。原片和事件保存在 `test-results/dual-*/`，不读取业务账号，不访问业务环境。该演示只验证自动化工具。
+
 ## 两个概念
 
 | 概念 | 含义 | 当前示例 |
@@ -119,7 +123,7 @@ npm run test:slime-algae -- --fixtures fixtures/slime-algae.local.json --cases T
 - [命令行入口](./run.cjs)：选择动作集合并接收参数。
 - [一键脚本](./scripts/run.sh)：准备依赖并执行集合。
 
-## 结果与维护
+## 单账号 CLI 的结果与维护
 
 当前录像策略及实测记录见[单视频验收](./docs/single-video-acceptance.md)。
 
